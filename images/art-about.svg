@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" fill="none" role="img" aria-label="A connected community of people">
+  <ellipse cx="220" cy="150" rx="200" ry="125" fill="#a855f7" opacity="0.05"/>
+  <g stroke="#2f3a52" stroke-width="1.6">
+    <line x1="220" y1="150" x2="110" y2="82"/><line x1="220" y1="150" x2="330" y2="86"/>
+    <line x1="220" y1="150" x2="95" y2="216"/><line x1="220" y1="150" x2="345" y2="212"/>
+    <line x1="220" y1="150" x2="220" y2="252"/>
+    <line x1="110" y1="82" x2="330" y2="86"/><line x1="95" y1="216" x2="345" y2="212"/><line x1="110" y1="82" x2="95" y2="216"/>
+  </g>
+  <g stroke-width="2.4" stroke-linecap="round">
+    <g stroke="#22d3d8"><circle cx="220" cy="142" r="12" fill="#0a0d16"/><path d="M202 170 a18 18 0 0 1 36 0"/></g>
+    <g stroke="#a855f7"><circle cx="110" cy="74" r="9" fill="#0a0d16"/><path d="M96 96 a14 14 0 0 1 28 0"/></g>
+    <g stroke="#f2b632"><circle cx="330" cy="78" r="9" fill="#0a0d16"/><path d="M316 100 a14 14 0 0 1 28 0"/></g>
+    <g stroke="#22d3d8"><circle cx="95" cy="208" r="9" fill="#0a0d16"/><path d="M81 230 a14 14 0 0 1 28 0"/></g>
+    <g stroke="#a855f7"><circle cx="345" cy="204" r="9" fill="#0a0d16"/><path d="M331 226 a14 14 0 0 1 28 0"/></g>
+    <g stroke="#f2b632"><circle cx="220" cy="244" r="9" fill="#0a0d16"/><path d="M206 266 a14 14 0 0 1 28 0"/></g>
+  </g>
+  <g fill="#22d3d8"><circle cx="110" cy="82" r="2.5"/><circle cx="330" cy="86" r="2.5"/><circle cx="95" cy="216" r="2.5"/><circle cx="345" cy="212" r="2.5"/></g>
+</svg>

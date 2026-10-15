@@ -795,3 +795,20 @@ main, .site-footer { position: relative; z-index: 1; }
 .hero-grid { position: relative; z-index: 1; }
 /* slightly tighter paragraphs so body copy reads as a continuous block */
 body { line-height: 1.55; }
+
+/* ============ Sub-page header illustrations ============ */
+.page-hero { overflow: hidden; }
+.page-hero .container { position: relative; }
+.page-hero .hero-tagline { max-width: none; }
+.page-hero-art {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  max-width: 40%;
+  opacity: 0.95;
+  pointer-events: none;
+}
+@media (min-width: 761px) { .page-hero .container { padding-right: 320px; } }
+@media (max-width: 760px) { .page-hero-art { display: none; } }

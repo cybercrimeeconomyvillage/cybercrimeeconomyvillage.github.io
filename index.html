@@ -84,8 +84,9 @@
 
   <section class="hero-art-band">
     <div class="container">
-      <img class="hero-art" src="images/hero-art.png" alt="Illustration of the cybercrime underground"
-           onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/hero-art.jpg';}else{this.closest('.hero-art-band').remove();}">
+      <img class="hero-art" src="images/hero-art.svg" alt="A hooded figure at a wall of screens in a dark cyberpunk room"
+           onerror="var s=['images/hero-art.png','images/hero-art.jpg'];var i=this.dataset.i?+this.dataset.i:0;if(i&lt;s.length){this.dataset.i=i+1;this.src=s[i];}else{this.closest('.hero-art-band').remove();}">
+      <p class="hero-art-caption">Original illustration. Drop your own image in as images/hero-art.png to replace it.</p>
     </div>
   </section>
 

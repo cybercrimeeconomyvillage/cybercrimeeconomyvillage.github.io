@@ -141,7 +141,7 @@ h3 { font-size: 1.15rem; font-family: var(--sans); font-weight: 700; }
 .section { padding: 72px 0; border-bottom: 1px solid var(--border); }
 .section.alt { background: var(--bg-alt); }
 .section-index { font-family: var(--mono); color: var(--muted); font-size: 0.85rem; margin: 0 0 6px; }
-.lead { color: var(--muted); max-width: 720px; font-size: 1.05rem; }
+.lead { color: var(--muted); font-size: 1.05rem; }
 
 .grid { display: grid; gap: 20px; margin-top: 28px; }
 .grid.two { grid-template-columns: repeat(2, 1fr); }

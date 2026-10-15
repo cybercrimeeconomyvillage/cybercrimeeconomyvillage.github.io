@@ -110,7 +110,7 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
     canvas.style.height = innerHeight + 'px';
   }
   function makeNodes() {
-    const count = Math.max(30, Math.min(100, Math.round((W * H) / (24000 * dpr))));
+    const count = Math.max(36, Math.min(120, Math.round((W * H) / (20000 * dpr))));
     nodes = [];
     for (let i = 0; i < count; i++) {
       nodes.push({
@@ -148,7 +148,7 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
         const m = nodes[j];
         const d = Math.hypot(n.x - m.x, n.y - m.y);
         if (d < link) {
-          const a = Math.min((1 - d / link) * 0.22 * (1 + n.e + m.e), 0.5);
+          const a = Math.min((1 - d / link) * 0.3 * (1 + n.e + m.e), 0.62);
           ctx.strokeStyle = 'rgba(125,145,175,' + a + ')';
           ctx.lineWidth = dpr;
           ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
@@ -162,7 +162,7 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
       }
     }
     nodes.forEach((n) => {
-      ctx.globalAlpha = Math.min(1, 0.32 + n.e * 0.68);
+      ctx.globalAlpha = Math.min(1, 0.5 + n.e * 0.5);
       ctx.fillStyle = n.c;
       ctx.beginPath(); ctx.arc(n.x, n.y, n.r * (1 + n.e * 0.9), 0, Math.PI * 2); ctx.fill();
     });

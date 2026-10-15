@@ -827,8 +827,8 @@ body { line-height: 1.55; }
 
 /* ===== full-page particle network: translucent sections so dots show everywhere while text stays readable ===== */
 #bgCanvas { position: fixed; }
-.section { background: rgba(8,10,15,0.74); }
-.section.alt { background: rgba(15,17,26,0.74); }
-.stats { background: rgba(15,17,26,0.74); }
-.page-hero { background: rgba(15,17,26,0.5); }
-.site-footer { background: rgba(8,10,15,0.74); }
+.section { background: rgba(8,10,15,0.55); }
+.section.alt { background: rgba(15,17,26,0.58); }
+.stats { background: rgba(15,17,26,0.58); }
+.page-hero { background: rgba(15,17,26,0.38); }
+.site-footer { background: rgba(8,10,15,0.58); }

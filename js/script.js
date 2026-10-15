@@ -196,3 +196,145 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
       showEmpty('Feed not reachable from here — this view only works once deployed to a real host (GitHub Pages, Netlify, Cloudflare Pages), not when opening index.html directly from disk. See README.');
     });
 })();
+
+/* ---------- Interactive particle-network background ----------
+   A fixed, low-cost canvas behind all content. Nodes drift and link to
+   nearby nodes (the "network" of the cybercrime economy). Moving the mouse
+   lights up and wires in nearby nodes; clicking anywhere sends a ripple that
+   excites every node it passes — similar in spirit to the molecule effect on
+   Biohacking Village, re-themed here as infrastructure / money-flow nodes. */
+(function bgNetwork() {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.createElement('canvas');
+  canvas.id = 'bgCanvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+
+  const COLORS = ['#22d3d8', '#a855f7', '#f2b632', '#ef476f'];
+  let w, h, dpr, nodes = [], ripples = [];
+  const mouse = { x: -9999, y: -9999 };
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.width = Math.floor(innerWidth * dpr);
+    h = canvas.height = Math.floor(innerHeight * dpr);
+    canvas.style.width = innerWidth + 'px';
+    canvas.style.height = innerHeight + 'px';
+  }
+  function makeNodes() {
+    const count = Math.max(28, Math.min(90, Math.round(innerWidth * innerHeight / 19000)));
+    nodes = [];
+    for (let i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.18 * dpr,
+        vy: (Math.random() - 0.5) * 0.18 * dpr,
+        c: COLORS[(Math.random() * COLORS.length) | 0],
+        r: (Math.random() * 1.5 + 1.1) * dpr,
+        e: 0,
+      });
+    }
+  }
+  function update() {
+    const mouseDist = 170 * dpr;
+    ripples = ripples.filter((rp) => rp.r < rp.max);
+    ripples.forEach((rp) => { rp.r += 6 * dpr; });
+    nodes.forEach((n) => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
+      ripples.forEach((rp) => {
+        if (Math.abs(Math.hypot(n.x - rp.x, n.y - rp.y) - rp.r) < 26 * dpr) n.e = Math.min(1, n.e + 0.6);
+      });
+      const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+      if (dm < mouseDist) n.e = Math.min(1, n.e + (1 - dm / mouseDist) * 0.08);
+      n.e *= 0.95;
+    });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const linkDist = 132 * dpr, mouseDist = 170 * dpr;
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const m = nodes[j];
+        const d = Math.hypot(n.x - m.x, n.y - m.y);
+        if (d < linkDist) {
+          const a = Math.min((1 - d / linkDist) * 0.22 * (1 + n.e + m.e), 0.5);
+          ctx.strokeStyle = 'rgba(125,145,175,' + a + ')';
+          ctx.lineWidth = dpr;
+          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+        }
+      }
+      const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+      if (dm < mouseDist) {
+        ctx.strokeStyle = 'rgba(34,211,216,' + (1 - dm / mouseDist) * 0.5 + ')';
+        ctx.lineWidth = dpr;
+        ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+    nodes.forEach((n) => {
+      ctx.globalAlpha = Math.min(1, 0.32 + n.e * 0.68);
+      ctx.fillStyle = n.c;
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r * (1 + n.e * 0.9), 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+  function loop() { update(); draw(); requestAnimationFrame(loop); }
+
+  size(); makeNodes(); draw();
+  if (!reduced) requestAnimationFrame(loop);
+
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); makeNodes(); }, 150); });
+  addEventListener('mousemove', (e) => { mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr; });
+  addEventListener('mouseout', () => { mouse.x = -9999; mouse.y = -9999; });
+  addEventListener('click', (e) => {
+    ripples.push({ x: e.clientX * dpr, y: e.clientY * dpr, r: 0, max: Math.max(innerWidth, innerHeight) * dpr * 0.65 });
+    if (reduced) { update(); draw(); }
+  });
+})();
+
+/* ---------- Hero terminal: typed "follow-the-money" trace (illustrative) ---------- */
+(function heroTerminal() {
+  const el = document.getElementById('termBody');
+  if (!el) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lines = [
+    { t: '$ ccev trace --wallet 0x9f3b…c2 --depth 4', c: 'cmd' },
+    { t: '[+] ingested 1,284 transactions', c: 'ok' },
+    { t: '[+] clustered into 37 addresses', c: 'ok' },
+    { t: '[>] hop 1  mixer      tumbler pool      -12.0 ETH', c: 'hop' },
+    { t: '[>] hop 2  bridge     ETH -> BTC        ~8.3 BTC', c: 'hop' },
+    { t: '[>] hop 3  exchange   no-KYC swap       flagged', c: 'warn' },
+    { t: '[>] hop 4  cash-out   prepaid cards     $214,800', c: 'money' },
+    { t: '[!] laundering path reconstructed', c: 'alert' },
+    { t: '[=] 4 hops · 3 chains · 1 off-ramp · sample data', c: 'dim' },
+  ];
+
+  if (reduced) { el.textContent = lines.map((l) => l.t).join('\n'); return; }
+
+  let li = 0, ci = 0;
+  function tick() {
+    if (li >= lines.length) { setTimeout(reset, 4200); return; }
+    const line = lines[li];
+    let span = el.querySelectorAll('.tl')[li];
+    if (ci === 0) {
+      span = document.createElement('span');
+      span.className = 'tl ' + line.c;
+      el.appendChild(span);
+    }
+    span.textContent = line.t.slice(0, ci);
+    ci++;
+    if (ci > line.t.length) {
+      el.appendChild(document.createTextNode('\n'));
+      li++; ci = 0;
+      setTimeout(tick, 280);
+    } else {
+      setTimeout(tick, line.c === 'cmd' ? 24 : 8);
+    }
+  }
+  function reset() { el.innerHTML = ''; li = 0; ci = 0; tick(); }
+  tick();
+})();

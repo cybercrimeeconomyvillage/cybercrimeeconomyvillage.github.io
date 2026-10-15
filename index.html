@@ -67,31 +67,29 @@
 <main>
 
   <section id="top" class="hero">
-    <svg class="circuit-line" viewBox="0 0 1200 500" preserveAspectRatio="none" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;" aria-hidden="true">
-      <path d="M0,60 L180,60 L220,100 L520,100" />
-      <path d="M0,420 L160,420 L200,380 L460,380" />
-      <circle class="circuit-dot" cx="220" cy="100" r="3.5" />
-      <circle class="circuit-dot" cx="200" cy="380" r="3.5" />
-    </svg>
-    <div class="container hero-inner" style="position:relative;">
-      <img class="hero-illustration" src="images/hero-illustration.svg" alt="" aria-hidden="true" style="position:absolute; right:-40px; top:-30px; width:420px; max-width:45%; opacity:0.9; pointer-events:none;">
-      <p class="eyebrow">// The Economics of Cybercrime · Debuting at DEF CON 35</p>
-      <h1>The Cybercrime Economy<span class="dot">.</span></h1>
-      <p class="hero-tagline">Cybercrime runs like a business — suppliers, brokers, affiliates, and cash-out crews. We study that economy in the open: how it prices its goods, moves its money, and where it can actually be broken.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="events.html">See the Schedule →</a>
-        <a class="btn btn-ghost" href="contests.html#ctf">Underground Exchange CTF →</a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">// Cybercrime, studied as an economy</p>
+        <h1>The Cybercrime Economy<span class="dot">.</span></h1>
+        <p class="hero-tagline">It behaves like any industry — suppliers, brokers, affiliates, and cash-out crews, all moving money. We take that economy apart in the open: how it prices what it steals, how it launders the proceeds, and where the whole model can be broken.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#focus">What we explore →</a>
+          <a class="btn btn-ghost" href="contests.html">The contests →</a>
+        </div>
+        <div class="hero-meta">
+          <span>Community-run</span><span class="sep">·</span>
+          <span>501(c)(3) nonprofit</span><span class="sep">·</span>
+          <span>Free &amp; open</span>
+        </div>
       </div>
-      <div class="hero-ticker" aria-hidden="true">
-        <span>NEXT EVENT: DEF CON 35 · Aug 5–8, 2027 · Las Vegas</span>
-        <span>·</span>
-        <span>APPLIED: WWHF MILE HIGH 2027 · DENVER</span>
-        <span>·</span>
-        <span>CFP: OPEN</span>
-        <span>·</span>
-        <span>CTF: REGISTRATION OPEN</span>
-        <span>·</span>
-        <span>CALL FOR VOLUNTEERS: OPEN</span>
+      <div class="hero-terminal" aria-hidden="true">
+        <div class="term">
+          <div class="term-bar">
+            <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+            <span class="term-title">follow-the-money — trace</span>
+          </div>
+          <pre class="term-body" id="termBody"></pre>
+        </div>
       </div>
     </div>
   </section>
@@ -157,26 +155,23 @@
   <section id="events-highlight" class="section">
     <div class="container">
       <p class="section-index">/ 03 — Events</p>
-      <h2>Upcoming & Past</h2>
+      <h2>Talks, Contests &amp; Workshops</h2>
+      <p class="lead">The village programs live talks on the business of cybercrime, hands-on workshops, and two original contests. Full details — including where to find us — live on the events and contests pages.</p>
       <div class="grid three">
-        <div class="card highlight">
-          <span class="tag tag-purple">SUBMITTED</span>
-          <h3>CyberCrime Economy Village @ Wild West Hackin' Fest: Mile High 2027</h3>
-          <p>Feb 17–19, 2027 · Sheraton Denver Downtown, Denver, CO</p>
-          <p class="muted small">Village application submitted — pending review.</p>
-          <a class="link-arrow" href="events.html#appearances">Details →</a>
-        </div>
-        <div class="card highlight">
-          <span class="tag">UPCOMING</span>
-          <h3>CyberCrime Economy Village @ DEF CON 35</h3>
-          <p>Aug 5–8, 2027 · Las Vegas Convention Center</p>
-          <a class="link-arrow" href="events.html#schedule">View Schedule →</a>
+        <div class="card">
+          <h3>Talks</h3>
+          <p>Field reports on access brokering, ransomware economics, data markets, laundering, and takedowns.</p>
+          <a class="link-arrow" href="events.html#talks">Browse talks →</a>
         </div>
         <div class="card">
-          <span class="tag muted">PAST</span>
-          <h3>CyberCrime Economy Village @ DEF CON 34</h3>
-          <p>2026 · Talk archive & recordings</p>
-          <a class="link-arrow" href="events.html#past">Watch Talks →</a>
+          <h3>Contests</h3>
+          <p>The Underground Exchange CTF and Follow the Money — built around how the economy actually moves.</p>
+          <a class="link-arrow" href="contests.html">See the contests →</a>
+        </div>
+        <div class="card">
+          <h3>Where to find us</h3>
+          <p>Our appearances, listed as each one is confirmed.</p>
+          <a class="link-arrow" href="events.html#appearances">View appearances →</a>
         </div>
       </div>
     </div>

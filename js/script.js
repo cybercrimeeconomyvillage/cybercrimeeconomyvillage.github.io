@@ -231,3 +231,7 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
   function reset() { el.innerHTML = ''; li = 0; ci = 0; tick(); }
   tick();
 })();
+
+/* ---------- Start at the top on reload (ignore restored scroll position) ---------- */
+if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+window.addEventListener('load', function () { if (!location.hash) window.scrollTo(0, 0); });

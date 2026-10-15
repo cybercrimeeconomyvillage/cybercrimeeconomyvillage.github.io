@@ -91,13 +91,11 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
    excites every node it passes — similar in spirit to the molecule effect on
    Biohacking Village, re-themed here as infrastructure / money-flow nodes. */
 (function bgNetwork() {
-  const host = document.getElementById('top') || document.querySelector('.page-hero');
-  if (!host) return;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.createElement('canvas');
   canvas.id = 'bgCanvas';
   canvas.setAttribute('aria-hidden', 'true');
-  host.prepend(canvas);
+  document.body.prepend(canvas);
   const ctx = canvas.getContext('2d');
 
   const COLORS = ['#22d3d8', '#a855f7', '#f2b632', '#ef476f'];
@@ -106,14 +104,13 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
 
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const r = host.getBoundingClientRect();
-    W = canvas.width = Math.max(1, Math.floor(r.width * dpr));
-    H = canvas.height = Math.max(1, Math.floor(r.height * dpr));
-    canvas.style.width = r.width + 'px';
-    canvas.style.height = r.height + 'px';
+    W = canvas.width = Math.max(1, Math.floor(innerWidth * dpr));
+    H = canvas.height = Math.max(1, Math.floor(innerHeight * dpr));
+    canvas.style.width = innerWidth + 'px';
+    canvas.style.height = innerHeight + 'px';
   }
   function makeNodes() {
-    const count = Math.max(16, Math.min(64, Math.round((W * H) / (26000 * dpr))));
+    const count = Math.max(30, Math.min(100, Math.round((W * H) / (24000 * dpr))));
     nodes = [];
     for (let i = 0; i < count; i++) {
       nodes.push({
@@ -178,17 +175,10 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
 
   let rt;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); makeNodes(); }, 150); });
-  addEventListener('mousemove', (e) => {
-    const r = host.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    if (x < 0 || y < 0 || x > r.width || y > r.height) { mouse.x = -9999; mouse.y = -9999; }
-    else { mouse.x = x * dpr; mouse.y = y * dpr; }
-  });
+  addEventListener('mousemove', (e) => { mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr; });
+  addEventListener('mouseout', () => { mouse.x = -9999; mouse.y = -9999; });
   addEventListener('click', (e) => {
-    const r = host.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    if (x < 0 || y < 0 || x > r.width || y > r.height) return;
-    ripples.push({ x: x * dpr, y: y * dpr, r: 0, max: Math.max(r.width, r.height) * dpr * 0.9 });
+    ripples.push({ x: e.clientX * dpr, y: e.clientY * dpr, r: 0, max: Math.max(innerWidth, innerHeight) * dpr * 0.65 });
     if (reduced) { update(); draw(); }
   });
 })();

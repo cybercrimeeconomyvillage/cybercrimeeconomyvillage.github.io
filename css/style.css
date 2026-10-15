@@ -285,7 +285,7 @@ h3 { font-size: 1.15rem; font-family: var(--sans); font-weight: 700; }
   border-radius: 8px;
   padding: 8px;
   list-style: none;
-  margin: 6px 0 0;
+  margin: 0;
   display: none;
   z-index: 60;
   box-shadow: 0 10px 30px rgba(0,0,0,0.4);
@@ -760,3 +760,13 @@ main, .site-footer { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .term-body::after { animation: none; }
 }
+
+/* ============ Focus-area static icons ============ */
+.pill-icon {
+  width: 42px;
+  height: 42px;
+  display: block;
+  margin-bottom: 12px;
+  opacity: 0.95;
+}
+.pill-card:hover .pill-icon { opacity: 1; }

@@ -774,3 +774,16 @@ main, .site-footer { position: relative; z-index: 1; }
 /* ============ Footer "Connect" icons (symbol + name) ============ */
 .footer-col a svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 9px; fill: currentColor; opacity: 0.8; }
 .footer-col a:hover svg { opacity: 1; }
+
+/* ============ Hero art band (shows images/hero-art.* when present) ============ */
+.hero-art-band { padding: 4px 0 44px; }
+.hero-art {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+.hero-art-caption { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }

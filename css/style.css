@@ -805,10 +805,12 @@ body { line-height: 1.55; }
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 300px;
-  max-width: 40%;
-  opacity: 0.95;
+  width: 420px;
+  max-width: 44%;
+  opacity: 0.97;
   pointer-events: none;
 }
-@media (min-width: 761px) { .page-hero .container { padding-right: 320px; } }
+.page-hero { padding-top: 60px; padding-bottom: 56px; }
+@media (min-width: 761px) and (max-width: 1040px) { .page-hero-art { width: 300px; } .page-hero .container { padding-right: 320px; } }
+@media (min-width: 1041px) { .page-hero .container { padding-right: 460px; } }
 @media (max-width: 760px) { .page-hero-art { display: none; } }

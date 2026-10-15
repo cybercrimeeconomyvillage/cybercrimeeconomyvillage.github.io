@@ -91,7 +91,7 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
    excites every node it passes — similar in spirit to the molecule effect on
    Biohacking Village, re-themed here as infrastructure / money-flow nodes. */
 (function bgNetwork() {
-  const host = document.getElementById('top');
+  const host = document.getElementById('top') || document.querySelector('.page-hero');
   if (!host) return;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.createElement('canvas');

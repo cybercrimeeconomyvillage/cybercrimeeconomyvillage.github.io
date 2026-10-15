@@ -666,8 +666,10 @@ h3 { font-size: 1.15rem; font-family: var(--sans); font-weight: 700; }
   z-index: 0;
   pointer-events: none;
 }
-/* keep all real content above the canvas */
-.site-header, main, .site-footer { position: relative; z-index: 1; }
+/* keep all real content above the canvas (header must stay highest so dropdowns show) */
+main, .site-footer { position: relative; z-index: 1; }
+.site-header { z-index: 100; }
+.dropdown { z-index: 120; }
 
 /* ============ Animated brand logo ============ */
 .brand-logo { animation: logo-pulse 3.4s ease-in-out infinite; }

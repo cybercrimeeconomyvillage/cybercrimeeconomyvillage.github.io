@@ -189,15 +189,21 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
   if (!el) return;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lines = [
-    { t: '$ ccev trace --wallet 0x9f3b…c2 --depth 4', c: 'cmd' },
-    { t: '[+] ingested 1,284 transactions', c: 'ok' },
-    { t: '[+] clustered into 37 addresses', c: 'ok' },
-    { t: '[>] hop 1  mixer      tumbler pool      -12.0 ETH', c: 'hop' },
-    { t: '[>] hop 2  bridge     ETH -> BTC        ~8.3 BTC', c: 'hop' },
-    { t: '[>] hop 3  exchange   no-KYC swap       flagged', c: 'warn' },
-    { t: '[>] hop 4  cash-out   prepaid cards     $214,800', c: 'money' },
-    { t: '[!] laundering path reconstructed', c: 'alert' },
-    { t: '[=] 4 hops · 3 chains · 1 off-ramp · sample data', c: 'dim' },
+    { t: '# trace laundered funds across a transaction graph', c: 'ok' },
+    { t: 'from collections import deque', c: 'hop' },
+    { t: '', c: 'cmd' },
+    { t: 'def trace(graph, start, max_hops=4):', c: 'cmd' },
+    { t: '    seen = {start}', c: 'cmd' },
+    { t: '    queue = deque([(start, [start])])', c: 'cmd' },
+    { t: '    while queue:', c: 'cmd' },
+    { t: '        node, path = queue.popleft()', c: 'cmd' },
+    { t: '        if len(path) > max_hops:', c: 'cmd' },
+    { t: '            continue', c: 'cmd' },
+    { t: '        for nxt in graph[node]:', c: 'cmd' },
+    { t: '            if nxt not in seen:', c: 'cmd' },
+    { t: '                seen.add(nxt)', c: 'cmd' },
+    { t: '                queue.append((nxt, path + [nxt]))', c: 'cmd' },
+    { t: '                yield path + [nxt]', c: 'money' },
   ];
 
   if (reduced) { el.textContent = lines.map((l) => l.t).join('\n'); return; }

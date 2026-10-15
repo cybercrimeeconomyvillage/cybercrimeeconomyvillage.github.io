@@ -770,3 +770,7 @@ main, .site-footer { position: relative; z-index: 1; }
   opacity: 0.95;
 }
 .pill-card:hover .pill-icon { opacity: 1; }
+
+/* ============ Footer "Connect" icons (symbol + name) ============ */
+.footer-col a svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 9px; fill: currentColor; opacity: 0.8; }
+.footer-col a:hover svg { opacity: 1; }

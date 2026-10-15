@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — CyberCrime Economy Village</title>
+<meta name="description" content="CyberCrime Economy Village events: talks, schedule, and past events archive.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt="CyberCrime Economy Village logo">CyberCrime Economy Village</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li class="has-dropdown">
+        <a href="about.html">About</a>
+        <ul class="dropdown">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#team">Our Team</a></li>
+          <li><a href="about.html#media">Media</a></li>
+          <li><a href="about.html#coc">Code of Conduct</a></li>
+          <li><a href="ethics.html">Ethics</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+      </li>
+      <li class="has-dropdown">
+        <a href="events.html">Events</a>
+        <ul class="dropdown">
+          <li><a href="events.html#talks">Talks</a></li>
+          <li><a href="events.html#schedule">Schedule</a></li>
+          <li><a href="events.html#village-events">Village Events</a></li>
+          <li><a href="events.html#past">Past Events</a></li>
+        </ul>
+      </li>
+      <li class="has-dropdown">
+        <a href="contests.html">Contests</a>
+        <ul class="dropdown">
+          <li><a href="contests.html#ctf">Underground Exchange CTF</a></li>
+          <li><a href="contests.html#follow-the-money">Follow the Money</a></li>
+          <li><a href="contests.html#scoreboards">Scoreboards</a></li>
+        </ul>
+      </li>
+      <li><a href="volunteers.html">Volunteers</a></li>
+      <li><a href="cfp.html">CFP</a></li>
+      <li class="has-dropdown">
+        <a href="sponsors.html">Sponsors</a>
+        <ul class="dropdown">
+          <li><a href="sponsors.html#sponsors">Our Sponsors</a></li>
+          <li><a href="sponsors.html#support">Support the Village</a></li>
+          <li><a href="sponsors.html#shop">Shop</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-social">
+      <a href="#" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+      <a href="#" aria-label="X / Twitter" title="X / Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="#" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+      <a href="#" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a href="#" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Home</a> / Events</p>
+      <p class="eyebrow">// Where to find the village in 2027</p>
+      <h1 style="font-size:2.6rem;">Events</h1>
+      <p class="hero-tagline">Our appearances, talks, the full schedule, and the past-events archive.</p>
+    </div>
+  </section>
+
+  <section id="appearances" class="section">
+    <div class="container">
+      <p class="section-index">/ 00 — Appearances</p>
+      <h2>Where to Find Us</h2>
+      <p class="lead">The village travels. Here is where we are headed in 2027 — the stops on our calendar and the ones we have applied to.</p>
+      <div class="grid two">
+        <div class="card highlight">
+          <span class="tag tag-purple">SUBMITTED</span>
+          <h3>Wild West Hackin' Fest: Mile High 2027</h3>
+          <p>Feb 17–19, 2027 · Sheraton Denver Downtown Hotel, 1550 Court Pl, Denver, CO 80202</p>
+          <p>We have submitted a village application for the Denver conference (pre-conference training runs Feb 16–17). It is awaiting review — we will confirm here as soon as we hear back.</p>
+          <a class="link-arrow" href="https://wildwesthackinfest.com/wild-west-hackin-fest-mile-high-2027/" target="_blank" rel="noopener">Event site →</a>
+        </div>
+        <div class="card highlight">
+          <span class="tag">UPCOMING</span>
+          <h3>DEF CON 35</h3>
+          <p>Aug 5–8, 2027 · Las Vegas Convention Center</p>
+          <p>Our flagship appearance — talks, the Underground Exchange CTF, Follow the Money, and the full Village Events lineup.</p>
+          <a class="link-arrow" href="#schedule">View schedule →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="talks" class="section">
+    <div class="container">
+      <p class="section-index">/ 01 — Talks</p>
+      <h2>DEF CON 35 Talks</h2>
+      <p class="lead">[[ Replace with your accepted talks once CFP closes. ]]</p>
+      <div class="grid three">
+        <div class="card">
+          <span class="tag">ACCESS BROKERS</span>
+          <h3>[[ Inside an Access Broker's Storefront ]]</h3>
+          <p class="muted small">[[ Speaker Name ]]</p>
+          <p>[[ One-line abstract. ]]</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">RAAS</span>
+          <h3>[[ Inside a Ransomware Negotiation ]]</h3>
+          <p class="muted small">[[ Speaker Name ]]</p>
+          <p>[[ One-line abstract. ]]</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-gold">DATA MARKETS</span>
+          <h3>[[ Pricing Stolen Data: A Field Guide ]]</h3>
+          <p class="muted small">[[ Speaker Name ]]</p>
+          <p>[[ One-line abstract. ]]</p>
+        </div>
+        <div class="card">
+          <span class="tag">LAUNDERING</span>
+          <h3>[[ Following the Money: Crypto Laundering 101 ]]</h3>
+          <p class="muted small">[[ Speaker Name ]]</p>
+          <p>[[ One-line abstract. ]]</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">CRIMINAL TOOLING</span>
+          <h3>[[ Renting a Botnet by the Hour: MaaS Economics ]]</h3>
+          <p class="muted small">[[ Speaker Name ]]</p>
+          <p>[[ One-line abstract. ]]</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-gold">DISRUPTION</span>
+          <h3>[[ From Tip to Takedown: An Investigator's View ]]</h3>
+          <p class="muted small">[[ Speaker Name ]]</p>
+          <p>[[ One-line abstract. ]]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" class="section alt">
+    <div class="container">
+      <p class="section-index">/ 02 — Schedule</p>
+      <h2>Full Schedule</h2>
+      <div class="schedule-day">
+        <h3>Day 1 — Friday, Aug 6</h3>
+        <div class="schedule-row"><span class="schedule-time">10:00</span><span>Doors open · Welcome & Village Intro</span><span class="schedule-track">Main Stage</span></div>
+        <div class="schedule-row"><span class="schedule-time">10:30</span><span>[[ Inside an Access Broker's Storefront ]]</span><span class="schedule-track">Talks</span></div>
+        <div class="schedule-row"><span class="schedule-time">12:00</span><span>Underground Exchange CTF opens</span><span class="schedule-track">CTF Room</span></div>
+        <div class="schedule-row"><span class="schedule-time">14:00</span><span>[[ Inside a Ransomware Negotiation ]]</span><span class="schedule-track">Talks</span></div>
+        <div class="schedule-row"><span class="schedule-time">16:00</span><span>Follow the Money — Qualifiers</span><span class="schedule-track">Main Stage</span></div>
+      </div>
+      <div class="schedule-day">
+        <h3>Day 2 — Saturday, Aug 7</h3>
+        <div class="schedule-row"><span class="schedule-time">10:00</span><span>[[ Pricing Stolen Data: A Field Guide ]]</span><span class="schedule-track">Talks</span></div>
+        <div class="schedule-row"><span class="schedule-time">12:00</span><span>[[ Renting a Botnet by the Hour: MaaS Economics ]]</span><span class="schedule-track">Talks</span></div>
+        <div class="schedule-row"><span class="schedule-time">14:00</span><span>[[ Following the Money: Crypto Laundering 101 ]]</span><span class="schedule-track">Talks</span></div>
+        <div class="schedule-row"><span class="schedule-time">17:00</span><span>Follow the Money — Finals</span><span class="schedule-track">Main Stage</span></div>
+      </div>
+      <div class="schedule-day">
+        <h3>Day 3 — Sunday, Aug 8</h3>
+        <div class="schedule-row"><span class="schedule-time">10:00</span><span>[[ From Tip to Takedown: An Investigator's View ]]</span><span class="schedule-track">Talks</span></div>
+        <div class="schedule-row"><span class="schedule-time">12:00</span><span>CTF closes · Scoreboard freeze</span><span class="schedule-track">CTF Room</span></div>
+        <div class="schedule-row"><span class="schedule-time">14:00</span><span>Awards & Closing Ceremony</span><span class="schedule-track">Main Stage</span></div>
+      </div>
+      <p class="form-note">[[ Times, rooms, and talks are placeholders — replace once your schedule is finalized. ]]</p>
+    </div>
+  </section>
+
+  <section id="village-events" class="section">
+    <div class="container">
+      <p class="section-index">/ 03 — Village Events</p>
+      <h2>On the Floor <span class="tag tag-planned">Planned &middot; DC35</span></h2>
+      <p class="lead">Past the talks and the CTF, the village floor runs a rotating set of hands-on, spectator-friendly events. This lineup is still taking shape — we will lock it in as DEF CON 35 gets closer, and we would love help building it out.</p>
+      <div class="grid three">
+        <div class="card">
+          <span class="event-kind">Interactive &middot; spectator</span>
+          <h3>Price the Breach</h3>
+          <p>The audience bids on what a fictional stolen dataset would really fetch — then we reveal actual market pricing and what moves it up or down.</p>
+        </div>
+        <div class="card">
+          <span class="event-kind">Live role-play</span>
+          <h3>The Ransom Table</h3>
+          <p>Sit across from a mock ransomware crew and negotiate. See how real extortion conversations are run — and where the leverage actually comes from.</p>
+        </div>
+        <div class="card">
+          <span class="event-kind">Guided walkthrough</span>
+          <h3>Marketplace Teardown</h3>
+          <p>A narrated tour through how an illicit market is structured — listings, escrow, reputation, "support" — using archived, sanitized material only.</p>
+        </div>
+        <div class="card">
+          <span class="event-kind">Hands-on challenge</span>
+          <h3>Cash-Out</h3>
+          <p>Follow a pile of dirty crypto through mixers and mule accounts and try to get it "clean" before the clock runs out. Fully simulated ledgers.</p>
+        </div>
+        <div class="card">
+          <span class="event-kind">Tabletop panel</span>
+          <h3>Disruption War Room</h3>
+          <p>Given a running criminal operation, the room works out what would actually break it — a seizure, a sanction, or a collapse of criminal trust.</p>
+        </div>
+        <div class="card">
+          <span class="event-kind">Community lightning</span>
+          <h3>Open Mic: Show &amp; Tell</h3>
+          <p>Short, informal sessions from the community — bring a finding, a graph, a strange invoice, or a dead end worth talking through.</p>
+        </div>
+      </div>
+      <p class="legal-note">Proposed lineup, subject to change. Want to run one of these, or pitch your own? <a href="volunteers.html">Tell us &rarr;</a></p>
+    </div>
+  </section>
+
+  <section id="past" class="section">
+    <div class="container">
+      <p class="section-index">/ 04 — Past Events</p>
+      <h2>Past Events Archive</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="year-2026">2026</button>
+        <button class="tab-btn" data-tab="year-2025">2025</button>
+        <button class="tab-btn" data-tab="year-2024">2024</button>
+        <button class="tab-btn" data-tab="year-2023">2023</button>
+      </div>
+
+      <div id="year-2026" class="tab-panel active">
+        <div class="grid three">
+          <div class="card"><h3>[[ Inside a Ransomware Negotiation ]]</h3><p class="muted small">DEF CON 34</p><a class="link-arrow" href="#">Watch →</a></div>
+          <div class="card"><h3>[[ Tracking a Phishing Kit to Its Source ]]</h3><p class="muted small">DEF CON 34</p><a class="link-arrow" href="#">Watch →</a></div>
+        </div>
+      </div>
+      <div id="year-2025" class="tab-panel">
+        <div class="grid three">
+          <div class="card"><h3>[[ Talk title from 2025 ]]</h3><p class="muted small">DEF CON 33</p><a class="link-arrow" href="#">Watch →</a></div>
+          <div class="card"><h3>[[ Talk title from 2025 ]]</h3><p class="muted small">DEF CON 33</p><a class="link-arrow" href="#">Watch →</a></div>
+        </div>
+      </div>
+      <div id="year-2024" class="tab-panel">
+        <div class="grid three">
+          <div class="card"><h3>[[ Talk title from 2024 ]]</h3><p class="muted small">DEF CON 32</p><a class="link-arrow" href="#">Watch →</a></div>
+        </div>
+      </div>
+      <div id="year-2023" class="tab-panel">
+        <div class="grid three">
+          <div class="card"><h3>[[ Talk title from 2023 ]]</h3><p class="muted small">DEF CON 31</p><a class="link-arrow" href="#">Watch →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt="logo">CyberCrime Economy Village</a>
+      <p class="muted">A DEF CON village studying cybercrime as an economy — how it's built, funded, and taken apart. A 501(c)(3) nonprofit organization.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="events.html">Events</a>
+      <a href="cfp.html">Call for Papers</a>
+      <a href="contests.html#ctf">CTF</a>
+      <a href="volunteers.html">Volunteer</a>
+      <a href="sponsors.html#support">Support the Village</a>
+      <a href="sponsors.html#shop">Shop</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="about.html">About Us</a>
+      <a href="about.html#team">Our Team</a>
+      <a href="about.html#media">Media</a>
+      <a href="about.html#coc">Code of Conduct</a>
+      <a href="ethics.html">Ethics</a>
+      <a href="about.html#contact">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">Discord</a>
+      <a href="#">X / Twitter</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">YouTube</a>
+      <a href="#">GitHub</a>
+      <a href="#">Signal &mdash; secure contact</a>
+      <h4 class="mt">Subscribe</h4>
+      <form class="subscribe-form">
+        <input type="email" placeholder="you@example.com" aria-label="Email" required>
+        <button type="submit">Join</button>
+      </form>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p class="muted small">© 2027 CyberCrime Economy Village. All rights reserved.<br><span class="muted small">A 501(c)(3) nonprofit organization &middot; EIN [[ XX-XXXXXXX ]] &middot; Donations are tax-deductible to the extent allowed by law.</span></p>
+    <a class="muted small" href="about.html#coc">Code of Conduct</a>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

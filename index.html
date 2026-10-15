@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberCrime Economy Village — DEF CON Village on the Business of Cybercrime</title>
+<meta name="description" content="CyberCrime Economy Village is a DEF CON community village studying cybercrime as an economy — how it's monetized, laundered, and disrupted. Talks, an original CTF, and a real threat-infrastructure tracker.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt="CyberCrime Economy Village logo">CyberCrime Economy Village</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li class="has-dropdown">
+        <a href="about.html">About</a>
+        <ul class="dropdown">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#team">Our Team</a></li>
+          <li><a href="about.html#media">Media</a></li>
+          <li><a href="about.html#coc">Code of Conduct</a></li>
+          <li><a href="ethics.html">Ethics</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+      </li>
+      <li class="has-dropdown">
+        <a href="events.html">Events</a>
+        <ul class="dropdown">
+          <li><a href="events.html#talks">Talks</a></li>
+          <li><a href="events.html#schedule">Schedule</a></li>
+          <li><a href="events.html#village-events">Village Events</a></li>
+          <li><a href="events.html#past">Past Events</a></li>
+        </ul>
+      </li>
+      <li class="has-dropdown">
+        <a href="contests.html">Contests</a>
+        <ul class="dropdown">
+          <li><a href="contests.html#ctf">Underground Exchange CTF</a></li>
+          <li><a href="contests.html#follow-the-money">Follow the Money</a></li>
+          <li><a href="contests.html#scoreboards">Scoreboards</a></li>
+        </ul>
+      </li>
+      <li><a href="volunteers.html">Volunteers</a></li>
+      <li><a href="cfp.html">CFP</a></li>
+      <li class="has-dropdown">
+        <a href="sponsors.html">Sponsors</a>
+        <ul class="dropdown">
+          <li><a href="sponsors.html#sponsors">Our Sponsors</a></li>
+          <li><a href="sponsors.html#support">Support the Village</a></li>
+          <li><a href="sponsors.html#shop">Shop</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-social">
+      <a href="#" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+      <a href="#" aria-label="X / Twitter" title="X / Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="#" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+      <a href="#" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a href="#" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section id="top" class="hero">
+    <svg class="circuit-line" viewBox="0 0 1200 500" preserveAspectRatio="none" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;" aria-hidden="true">
+      <path d="M0,60 L180,60 L220,100 L520,100" />
+      <path d="M0,420 L160,420 L200,380 L460,380" />
+      <circle class="circuit-dot" cx="220" cy="100" r="3.5" />
+      <circle class="circuit-dot" cx="200" cy="380" r="3.5" />
+    </svg>
+    <div class="container hero-inner" style="position:relative;">
+      <img class="hero-illustration" src="images/hero-illustration.svg" alt="" aria-hidden="true" style="position:absolute; right:-40px; top:-30px; width:420px; max-width:45%; opacity:0.9; pointer-events:none;">
+      <p class="eyebrow">// The Economics of Cybercrime · Debuting at DEF CON 35</p>
+      <h1>The Cybercrime Economy<span class="dot">.</span></h1>
+      <p class="hero-tagline">Cybercrime runs like a business — suppliers, brokers, affiliates, and cash-out crews. We study that economy in the open: how it prices its goods, moves its money, and where it can actually be broken.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="events.html">See the Schedule →</a>
+        <a class="btn btn-ghost" href="contests.html#ctf">Underground Exchange CTF →</a>
+      </div>
+      <div class="hero-ticker" aria-hidden="true">
+        <span>NEXT EVENT: DEF CON 35 · Aug 5–8, 2027 · Las Vegas</span>
+        <span>·</span>
+        <span>APPLIED: WWHF MILE HIGH 2027 · DENVER</span>
+        <span>·</span>
+        <span>CFP: OPEN</span>
+        <span>·</span>
+        <span>CTF: REGISTRATION OPEN</span>
+        <span>·</span>
+        <span>CALL FOR VOLUNTEERS: OPEN</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="live-map" class="section map-section">
+    <div class="container">
+      <p class="section-index">/ 00 — Infrastructure Watch</p>
+      <h2>Tracked Botnet Infrastructure <span class="badge-live" id="mapBadge">SYNCING…</span></h2>
+      <p class="lead">The physical backbone of the cybercrime economy: real, currently-tracked botnet command-and-control servers, refreshed hourly from <a href="https://feodotracker.abuse.ch/" target="_blank" rel="noopener">abuse.ch's Feodo Tracker</a> — a free, public threat-intelligence project. This is real, sourced data — not a simulation; if the feed hasn't synced yet on this deployment, the panel says so instead of showing invented numbers.</p>
+      <div class="map-wrap">
+        <img src="images/world-map.svg" alt="Stylized dotted world map" class="map-bg">
+        <svg id="infraOverlay" class="map-overlay" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="grid four map-stats">
+        <div class="stat"><span class="stat-num" id="statServers">—</span><span class="stat-label">tracked C2 servers</span></div>
+        <div class="stat"><span class="stat-num" id="statCountries">—</span><span class="stat-label">countries hosting them</span></div>
+        <div class="stat"><span class="stat-num" id="statTop">—</span><span class="stat-label">top malware family</span></div>
+        <div class="stat"><span class="stat-num" id="statSynced">—</span><span class="stat-label">last synced</span></div>
+      </div>
+      <ul id="infraTicker" class="attack-ticker" aria-live="polite"></ul>
+      <p class="map-disclaimer">Source: abuse.ch Feodo Tracker, used under its public-use terms. Refreshed hourly by a scheduled job (see README) — not by your browser, so it also works for every visitor at once. Shown at country-level precision only; this is defensive threat-intel, not a target list.</p>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <p class="section-index">/ 01 — Who We Are</p>
+      <h2>About the Village</h2>
+      <p class="lead">CyberCrime Economy Village is a community-run space dedicated to understanding cybercrime from every angle: how it happens, who's behind it, how it's investigated, and how it's stopped. We bring together researchers, incident responders, law enforcement liaisons, and curious hackers for talks, hands-on workshops, and competitive challenges.</p>
+      <div class="grid three">
+        <div class="card">
+          <h3>Mission</h3>
+          <p>Make cybercrime research and digital forensics accessible — through open talks, real case studies, and hands-on contests.</p>
+        </div>
+        <div class="card">
+          <h3>Team</h3>
+          <p>Run by volunteer organizers, researchers, and community moderators. <a href="about.html#team">Meet the team →</a></p>
+        </div>
+        <div class="card">
+          <h3>Code of Conduct</h3>
+          <p>Zero tolerance for harassment; all activity here is for defensive research and education. <a href="about.html#coc">Read it →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus" class="section alt">
+    <div class="container">
+      <p class="section-index">/ 02 — The Economy, Layer by Layer</p>
+      <h2>Focus Areas</h2>
+      <p class="lead">We look at cybercrime the way an analyst would look at any industry: suppliers, distributors, customers, and the money that moves between them.</p>
+      <div class="grid three">
+        <div class="pill-card"><span class="topic-num">01</span><h4>Initial Access Brokers</h4><p>The marketplace that sells network footholds to the highest bidder.</p></div>
+        <div class="pill-card"><span class="topic-num">02</span><h4>Ransomware-as-a-Service</h4><p>Franchise-style affiliate programs, revenue splits, and "customer support."</p></div>
+        <div class="pill-card"><span class="topic-num">03</span><h4>Data as a Commodity</h4><p>How stolen records get priced, bundled, and resold downstream.</p></div>
+        <div class="pill-card"><span class="topic-num">04</span><h4>Laundering & Cash-Out</h4><p>Mixers, mule networks, and converting crypto back into spendable cash.</p></div>
+        <div class="pill-card"><span class="topic-num">05</span><h4>Criminal Tooling Supply Chain</h4><p>Malware-as-a-service, crypters, and bulletproof hosting as products.</p></div>
+        <div class="pill-card"><span class="topic-num">06</span><h4>Disruption Economics</h4><p>What actually breaks a criminal business model — seizures, sanctions, and trust.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events-highlight" class="section">
+    <div class="container">
+      <p class="section-index">/ 03 — Events</p>
+      <h2>Upcoming & Past</h2>
+      <div class="grid three">
+        <div class="card highlight">
+          <span class="tag tag-purple">SUBMITTED</span>
+          <h3>CyberCrime Economy Village @ Wild West Hackin' Fest: Mile High 2027</h3>
+          <p>Feb 17–19, 2027 · Sheraton Denver Downtown, Denver, CO</p>
+          <p class="muted small">Village application submitted — pending review.</p>
+          <a class="link-arrow" href="events.html#appearances">Details →</a>
+        </div>
+        <div class="card highlight">
+          <span class="tag">UPCOMING</span>
+          <h3>CyberCrime Economy Village @ DEF CON 35</h3>
+          <p>Aug 5–8, 2027 · Las Vegas Convention Center</p>
+          <a class="link-arrow" href="events.html#schedule">View Schedule →</a>
+        </div>
+        <div class="card">
+          <span class="tag muted">PAST</span>
+          <h3>CyberCrime Economy Village @ DEF CON 34</h3>
+          <p>2026 · Talk archive & recordings</p>
+          <a class="link-arrow" href="events.html#past">Watch Talks →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contests-highlight" class="section alt">
+    <div class="container">
+      <p class="section-index">/ 04 — Compete</p>
+      <h2>Our Contests</h2>
+      <p class="lead">Two original contests, built for this village — not borrowed from anyone else's.</p>
+      <div class="grid two">
+        <div class="card contest-card">
+          <img src="images/icon-ctf.svg" alt="">
+          <div><h3>Underground Exchange CTF</h3><p>Jeopardy-style challenges built around the underground economy: price a breach, break a laundering trail, audit a fake RaaS affiliate panel.</p><a class="link-arrow" href="contests.html#ctf">Details →</a></div>
+        </div>
+        <div class="card contest-card">
+          <img src="images/icon-followthemoney.svg" alt="">
+          <div><h3>Follow the Money</h3><p>Teams get a fabricated (fictional) transaction ledger and race to trace laundered funds to their destination, presenting findings to judges.</p><a class="link-arrow" href="contests.html#follow-the-money">Details →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stats">
+    <div class="container grid four">
+      <div class="stat"><span class="stat-num">[[N]]</span><span class="stat-label">community members</span></div>
+      <div class="stat"><span class="stat-num">[[N]]</span><span class="stat-label">talks delivered</span></div>
+      <div class="stat"><span class="stat-num">[[N]]</span><span class="stat-label">CTF competitors</span></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">free & volunteer-run</span></div>
+    </div>
+  </section>
+
+  <section id="community" class="section">
+    <div class="container">
+      <p class="section-index">/ 05 — Join In</p>
+      <h2>Open Calls</h2>
+      <p class="lead">The village is built by the people who show up. Here is every way to take part in DEF CON 35 — and exactly which doors are open right now.</p>
+      <ul class="call-list">
+        <li class="call-row">
+          <a class="call-btn" href="cfp.html">Call for Talks</a>
+          <span class="call-status is-open">Open &middot; closes Apr 30</span>
+          <span class="call-desc">Present research on how the cybercrime economy is supplied, priced, laundered, or broken.</span>
+        </li>
+        <li class="call-row">
+          <a class="call-btn" href="volunteers.html">Call for Volunteers</a>
+          <span class="call-status is-open">Open</span>
+          <span class="call-desc">Help run the floor, staff the CTF room, and keep the village moving across the weekend.</span>
+        </li>
+        <li class="call-row">
+          <a class="call-btn" href="contests.html#ctf">Underground Exchange CTF</a>
+          <span class="call-status is-open">Registration open</span>
+          <span class="call-desc">Jeopardy-style challenges built around the underground economy — solo or in a team.</span>
+        </li>
+        <li class="call-row">
+          <a class="call-btn" href="contests.html#follow-the-money">Follow the Money</a>
+          <span class="call-status is-open">Team signup open</span>
+          <span class="call-desc">Trace a fabricated laundering trail to its destination and present your findings to judges.</span>
+        </li>
+        <li class="call-row">
+          <a class="call-btn" href="cfp.html">Call for Case Studies</a>
+          <span class="call-status is-rolling">Rolling &middot; year-round</span>
+          <span class="call-desc">Submit a sanitized teardown of a real operation for the community archive — anytime.</span>
+        </li>
+        <li class="call-row">
+          <a class="call-btn" href="sponsors.html#support">Call for Sponsors</a>
+          <span class="call-status is-open">Open</span>
+          <span class="call-desc">Fund a free, volunteer-run nonprofit village. Tiers and prospectus on the Sponsors page.</span>
+        </li>
+        <li class="call-row">
+          <a class="call-btn" href="ethics.html">Data &amp; Ethics Review Panel</a>
+          <span class="call-status is-invite">By invitation</span>
+          <span class="call-desc">Researchers who vet our datasets and challenges against the village ethics standard.</span>
+        </li>
+        <li class="call-row">
+          <a class="call-btn" href="events.html#village-events">Walk-up Village Events</a>
+          <span class="call-status is-onsite">On-site &middot; no signup</span>
+          <span class="call-desc">Drop-in, spectator-friendly activities on the floor — just show up and play.</span>
+        </li>
+      </ul>
+      <p class="lead" style="margin-top:24px;">Not sure where you fit? The fastest way in is our <a href="#">Discord</a>.</p>
+    </div>
+  </section>
+
+  <section id="sponsors-preview" class="section alt">
+    <div class="container">
+      <p class="section-index">/ 06 — Supported By</p>
+      <h2>Sponsors</h2>
+      <p class="lead">CyberCrime Economy Village runs on sponsor support and community donations. <a href="sponsors.html">See sponsorship tiers →</a></p>
+      <div class="sponsor-row">
+        <div class="sponsor-slot">LOGO</div>
+        <div class="sponsor-slot">LOGO</div>
+        <div class="sponsor-slot">LOGO</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand"><img src="images/logo.svg" class="brand-logo" alt="logo">CyberCrime Economy Village</a>
+      <p class="muted">A DEF CON village studying cybercrime as an economy — how it's built, funded, and taken apart. A 501(c)(3) nonprofit organization.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="events.html">Events</a>
+      <a href="cfp.html">Call for Papers</a>
+      <a href="contests.html#ctf">CTF</a>
+      <a href="volunteers.html">Volunteer</a>
+      <a href="sponsors.html#support">Support the Village</a>
+      <a href="sponsors.html#shop">Shop</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="about.html">About Us</a>
+      <a href="about.html#team">Our Team</a>
+      <a href="about.html#media">Media</a>
+      <a href="about.html#coc">Code of Conduct</a>
+      <a href="ethics.html">Ethics</a>
+      <a href="about.html#contact">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">Discord</a>
+      <a href="#">X / Twitter</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">YouTube</a>
+      <a href="#">GitHub</a>
+      <a href="#">Signal &mdash; secure contact</a>
+      <h4 class="mt">Subscribe</h4>
+      <form class="subscribe-form">
+        <input type="email" placeholder="you@example.com" aria-label="Email" required>
+        <button type="submit">Join</button>
+      </form>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p class="muted small">© 2027 CyberCrime Economy Village. All rights reserved.<br><span class="muted small">A 501(c)(3) nonprofit organization &middot; EIN [[ XX-XXXXXXX ]] &middot; Donations are tax-deductible to the extent allowed by law.</span></p>
+    <a class="muted small" href="about.html#coc">Code of Conduct</a>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

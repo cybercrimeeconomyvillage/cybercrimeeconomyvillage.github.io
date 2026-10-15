@@ -91,30 +91,33 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
    excites every node it passes — similar in spirit to the molecule effect on
    Biohacking Village, re-themed here as infrastructure / money-flow nodes. */
 (function bgNetwork() {
+  const host = document.getElementById('top');
+  if (!host) return;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.createElement('canvas');
   canvas.id = 'bgCanvas';
   canvas.setAttribute('aria-hidden', 'true');
-  document.body.prepend(canvas);
+  host.prepend(canvas);
   const ctx = canvas.getContext('2d');
 
   const COLORS = ['#22d3d8', '#a855f7', '#f2b632', '#ef476f'];
-  let w, h, dpr, nodes = [], ripples = [];
+  let W = 0, H = 0, dpr = 1, nodes = [], ripples = [];
   const mouse = { x: -9999, y: -9999 };
 
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.width = Math.floor(innerWidth * dpr);
-    h = canvas.height = Math.floor(innerHeight * dpr);
-    canvas.style.width = innerWidth + 'px';
-    canvas.style.height = innerHeight + 'px';
+    const r = host.getBoundingClientRect();
+    W = canvas.width = Math.max(1, Math.floor(r.width * dpr));
+    H = canvas.height = Math.max(1, Math.floor(r.height * dpr));
+    canvas.style.width = r.width + 'px';
+    canvas.style.height = r.height + 'px';
   }
   function makeNodes() {
-    const count = Math.max(28, Math.min(90, Math.round(innerWidth * innerHeight / 19000)));
+    const count = Math.max(16, Math.min(64, Math.round((W * H) / (26000 * dpr))));
     nodes = [];
     for (let i = 0; i < count; i++) {
       nodes.push({
-        x: Math.random() * w, y: Math.random() * h,
+        x: Math.random() * W, y: Math.random() * H,
         vx: (Math.random() - 0.5) * 0.18 * dpr,
         vy: (Math.random() - 0.5) * 0.18 * dpr,
         c: COLORS[(Math.random() * COLORS.length) | 0],
@@ -124,39 +127,39 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
     }
   }
   function update() {
-    const mouseDist = 170 * dpr;
+    const md = 170 * dpr;
     ripples = ripples.filter((rp) => rp.r < rp.max);
     ripples.forEach((rp) => { rp.r += 6 * dpr; });
     nodes.forEach((n) => {
       n.x += n.vx; n.y += n.vy;
-      if (n.x < 0 || n.x > w) n.vx *= -1;
-      if (n.y < 0 || n.y > h) n.vy *= -1;
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
       ripples.forEach((rp) => {
         if (Math.abs(Math.hypot(n.x - rp.x, n.y - rp.y) - rp.r) < 26 * dpr) n.e = Math.min(1, n.e + 0.6);
       });
       const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-      if (dm < mouseDist) n.e = Math.min(1, n.e + (1 - dm / mouseDist) * 0.08);
+      if (dm < md) n.e = Math.min(1, n.e + (1 - dm / md) * 0.08);
       n.e *= 0.95;
     });
   }
   function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const linkDist = 132 * dpr, mouseDist = 170 * dpr;
+    ctx.clearRect(0, 0, W, H);
+    const link = 132 * dpr, md = 170 * dpr;
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
       for (let j = i + 1; j < nodes.length; j++) {
         const m = nodes[j];
         const d = Math.hypot(n.x - m.x, n.y - m.y);
-        if (d < linkDist) {
-          const a = Math.min((1 - d / linkDist) * 0.22 * (1 + n.e + m.e), 0.5);
+        if (d < link) {
+          const a = Math.min((1 - d / link) * 0.22 * (1 + n.e + m.e), 0.5);
           ctx.strokeStyle = 'rgba(125,145,175,' + a + ')';
           ctx.lineWidth = dpr;
           ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
         }
       }
       const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-      if (dm < mouseDist) {
-        ctx.strokeStyle = 'rgba(34,211,216,' + (1 - dm / mouseDist) * 0.5 + ')';
+      if (dm < md) {
+        ctx.strokeStyle = 'rgba(34,211,216,' + (1 - dm / md) * 0.5 + ')';
         ctx.lineWidth = dpr;
         ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
       }
@@ -175,10 +178,17 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
 
   let rt;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); makeNodes(); }, 150); });
-  addEventListener('mousemove', (e) => { mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr; });
-  addEventListener('mouseout', () => { mouse.x = -9999; mouse.y = -9999; });
+  addEventListener('mousemove', (e) => {
+    const r = host.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) { mouse.x = -9999; mouse.y = -9999; }
+    else { mouse.x = x * dpr; mouse.y = y * dpr; }
+  });
   addEventListener('click', (e) => {
-    ripples.push({ x: e.clientX * dpr, y: e.clientY * dpr, r: 0, max: Math.max(innerWidth, innerHeight) * dpr * 0.65 });
+    const r = host.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) return;
+    ripples.push({ x: x * dpr, y: y * dpr, r: 0, max: Math.max(r.width, r.height) * dpr * 0.9 });
     if (reduced) { update(); draw(); }
   });
 })();

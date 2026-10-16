@@ -322,4 +322,5 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   let rt;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); makeStrands(); }, 150); });
   addEventListener('load', () => { size(); makeStrands(); });
+  if (window.ResizeObserver) { try { new ResizeObserver(() => { size(); makeStrands(); }).observe(canvas); } catch (e) {} }
 })();

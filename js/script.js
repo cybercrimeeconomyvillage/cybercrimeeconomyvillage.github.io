@@ -250,8 +250,16 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   camera.position.set(0, 7, 8);
   camera.lookAt(0, -3, -30);
 
-  const COLS = 170, ROWS = 82, SPANX = 56, SPANZ = 52;
-  const waveMat = new T.LineBasicMaterial({ color: 0x5ab0ff, transparent: true, opacity: 0.72 });
+  const COLS = 140, ROWS = 130, SPANX = 56, SPANZ = 52;
+  function waveY(x, z, t) {
+    return Math.sin(x * 0.28 + t) * 1.05
+         + Math.sin(z * 0.33 + t * 0.8) * 0.8
+         + Math.sin((x * 0.55 + z * 0.38) - t * 0.5) * 0.6;
+  }
+  const ampR = function (rr) { return 1.25 - 0.75 * rr; };
+  const zR = function (rr) { return 6 - rr * (SPANZ + 6); };
+
+  const waveMat = new T.LineBasicMaterial({ color: 0x5ab0ff, transparent: true, opacity: 0.6 });
   const lines = [];
   const grp = new T.Group();
   for (let r = 0; r < ROWS; r++) {
@@ -263,14 +271,18 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   }
   scene.add(grp);
 
-  function waveY(x, z, t) {
-    return Math.sin(x * 0.28 + t) * 1.1
-         + Math.sin(z * 0.33 + t * 0.8) * 0.8
-         + Math.sin((x * 0.55 + z * 0.38) - t * 0.5) * 0.6;
-  }
-  function ampAt(z) { return 1.25 - 0.75 * ((6 - z) / (SPANZ + 6)); }
+  // dotted contour rows inside the waves
+  const DC_ROW = 5, DC_COL = 2;
+  const dcRows = [];
+  for (let r = 0; r < ROWS; r++) if (r % DC_ROW === 0) dcRows.push(r);
+  const dcCols = Math.floor(COLS / DC_COL) + 1;
+  const dcGeo = new T.BufferGeometry();
+  const dcPos = new Float32Array(dcRows.length * dcCols * 3);
+  dcGeo.setAttribute('position', new T.BufferAttribute(dcPos, 3));
+  scene.add(new T.Points(dcGeo, new T.PointsMaterial({ color: 0x7cc0ff, size: 0.055, transparent: true, opacity: 0.6 })));
 
-  const SN = 150, DPP = 10;
+  // vertical strands: solid + tightly-dotted, dancing
+  const SN = 150, DPP = 30;
   const strandData = [];
   for (let i = 0; i < SN; i++) {
     strandData.push({
@@ -287,15 +299,15 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   const solidGeo = new T.BufferGeometry();
   const solidPos = new Float32Array(solid.length * 2 * 3);
   solidGeo.setAttribute('position', new T.BufferAttribute(solidPos, 3));
-  scene.add(new T.LineSegments(solidGeo, new T.LineBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.72 })));
+  scene.add(new T.LineSegments(solidGeo, new T.LineBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.7 })));
   const dotGeo = new T.BufferGeometry();
   const dotPos = new Float32Array(dotted.length * DPP * 3);
   dotGeo.setAttribute('position', new T.BufferAttribute(dotPos, 3));
-  scene.add(new T.Points(dotGeo, new T.PointsMaterial({ color: 0xcfe6ff, size: 0.1, transparent: true, opacity: 0.8 })));
+  scene.add(new T.Points(dotGeo, new T.PointsMaterial({ color: 0xcfe6ff, size: 0.06, transparent: true, opacity: 0.85 })));
   const tipGeo = new T.BufferGeometry();
   const tipPos = new Float32Array(SN * 3);
   tipGeo.setAttribute('position', new T.BufferAttribute(tipPos, 3));
-  const tipMat = new T.PointsMaterial({ color: 0xeaf6ff, size: 0.22, transparent: true, opacity: 1 });
+  const tipMat = new T.PointsMaterial({ color: 0xeaf6ff, size: 0.18, transparent: true, opacity: 1 });
   scene.add(new T.Points(tipGeo, tipMat));
 
   function size() {
@@ -309,19 +321,27 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
     t += 0.018;
     for (let i = 0; i < lines.length; i++) {
       const L = lines[i];
-      const rr = L.r / (ROWS - 1);
-      const z = 6 - rr * (SPANZ + 6);
-      const amp = 1.25 - 0.75 * rr;
+      const rr = L.r / (ROWS - 1), z = zR(rr), amp = ampR(rr);
       for (let c = 0; c <= COLS; c++) {
         const x = (c / COLS - 0.5) * SPANX;
         L.pos[c * 3] = x; L.pos[c * 3 + 1] = waveY(x, z, t) * amp; L.pos[c * 3 + 2] = z;
       }
       L.g.attributes.position.needsUpdate = true;
     }
+    let p = 0;
+    for (let ri = 0; ri < dcRows.length; ri++) {
+      const rr = dcRows[ri] / (ROWS - 1), z = zR(rr), amp = ampR(rr);
+      for (let c = 0; c <= COLS; c += DC_COL) {
+        const x = (c / COLS - 0.5) * SPANX;
+        dcPos[p++] = x; dcPos[p++] = waveY(x, z, t) * amp; dcPos[p++] = z;
+      }
+    }
+    dcGeo.attributes.position.needsUpdate = true;
     let si = 0, di = 0;
     for (let i = 0; i < strandData.length; i++) {
       const s = strandData[i];
-      const by = waveY(s.x, s.z, t) * ampAt(s.z);
+      const rr = (6 - s.z) / (SPANZ + 6);
+      const by = waveY(s.x, s.z, t) * ampR(rr);
       const curH = s.h + Math.sin(t * s.sp + s.ph) * 1.1;
       const topY = by + curH;
       if (s.dotted) {

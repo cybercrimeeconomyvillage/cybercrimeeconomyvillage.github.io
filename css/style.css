@@ -833,21 +833,30 @@ body { line-height: 1.55; }
 .page-hero { background: rgba(15,17,26,0.38); }
 .site-footer { background: rgba(8,10,15,0.58); }
 
-/* ============ Footer wave banner (boxed, animated canvas) ============ */
-.footer-wave-wrap { padding-top: 40px; }
-.footer-wave-box {
+/* ============ Footer wave banner (full-bleed animated canvas, like AX) ============ */
+.footer-wave-full {
   position: relative;
-  height: 300px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  width: 100%;
+  height: 360px;
   overflow: hidden;
-  background: radial-gradient(ellipse 55% 70% at 50% 40%, rgba(34,211,216,0.16), rgba(18,34,60,0.35) 42%, #060a12 80%);
+  background: radial-gradient(ellipse 52% 85% at 50% 28%, rgba(34,211,216,0.14), rgba(10,22,42,0.5) 46%, #06080e 85%);
 }
 .footer-wave { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.footer-wave-mark { position: absolute; left: 50%; top: 40%; transform: translate(-50%,-50%); text-align: center; pointer-events: none; }
-.footer-wave-mark img { width: 58px; height: 58px; animation: fw-glow 3.4s ease-in-out infinite; }
-.footer-wave-mark span { display: block; margin-top: 12px; font-family: var(--mono); letter-spacing: 4px; font-size: 0.72rem; color: #cfeff1; }
+.footer-wave-mark { position: absolute; left: 50%; top: 38%; transform: translate(-50%,-50%); text-align: center; pointer-events: none; }
+.footer-wave-mark img { width: 60px; height: 60px; animation: fw-glow 3.4s ease-in-out infinite; }
+.footer-wave-mark span { display: block; margin-top: 12px; font-family: var(--mono); letter-spacing: 4px; font-size: 0.74rem; color: #cfeff1; }
 @keyframes fw-glow { 0%,100% { filter: drop-shadow(0 0 8px rgba(34,211,216,0.6)); } 50% { filter: drop-shadow(0 0 22px rgba(34,211,216,1)); } }
-@media (max-width: 640px) { .footer-wave-box { height: 210px; } }
+.footer-card {
+  position: relative;
+  z-index: 2;
+  margin-top: -72px;
+  background: rgba(13,17,26,0.72);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 34px;
+  backdrop-filter: blur(4px);
+}
+.footer-card .footer-grid { padding: 0; }
+@media (max-width: 640px) { .footer-wave-full { height: 240px; } .footer-card { margin-top: -48px; padding: 28px 20px; } }
 @media (prefers-reduced-motion: reduce) { .footer-wave-mark img { animation: none; } }
 .site-footer { padding-top: 0; }

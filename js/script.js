@@ -239,92 +239,84 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
 /* ---------- Footer: animated flowing wave-grid terrain + light strands ---------- */
 (function footerWave() {
   const canvas = document.querySelector('canvas.footer-wave');
-  if (!canvas) return;
+  if (!canvas || !window.THREE) return;
+  const T = window.THREE;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ctx = canvas.getContext('2d');
-  const COLS = 120, ROWS = 60, HY = 0.42;
-  let W = 0, H = 0, dpr = 1, t = 0, strands = [];
+  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new T.Scene();
+  scene.fog = new T.FogExp2(0x05070d, 0.05);
+  const camera = new T.PerspectiveCamera(58, 2, 0.1, 140);
+  camera.position.set(0, 3.4, 11);
+  camera.lookAt(0, -1.4, -12);
+
+  const COLS = 180, ROWS = 120, SPANX = 52, SPANZ = 48;
+  const waveMat = new T.LineBasicMaterial({ color: 0x45b1e6, transparent: true, opacity: 0.5 });
+  const lines = [];
+  const grp = new T.Group();
+  for (let r = 0; r < ROWS; r++) {
+    const g = new T.BufferGeometry();
+    const pos = new Float32Array((COLS + 1) * 3);
+    g.setAttribute('position', new T.BufferAttribute(pos, 3));
+    grp.add(new T.Line(g, waveMat));
+    lines.push({ g: g, pos: pos, r: r });
+  }
+  scene.add(grp);
+
+  function waveY(x, z, t) {
+    return Math.sin(x * 0.3 + t) * 0.7
+         + Math.sin(z * 0.35 + t * 0.8) * 0.6
+         + Math.sin((x * 0.6 + z * 0.4) - t * 0.5) * 0.5;
+  }
+
+  const SN = 120;
+  const strandData = [];
+  for (let i = 0; i < SN; i++) {
+    strandData.push({ x: (Math.random() - 0.5) * SPANX * 0.92, z: -Math.random() * SPANZ * 0.82, h: 1.1 + Math.random() * 4.2 });
+  }
+  const strandGeo = new T.BufferGeometry();
+  const strandPos = new Float32Array(SN * 2 * 3);
+  strandGeo.setAttribute('position', new T.BufferAttribute(strandPos, 3));
+  scene.add(new T.LineSegments(strandGeo, new T.LineBasicMaterial({ color: 0x8bd3ff, transparent: true, opacity: 0.42 })));
+  const tipGeo = new T.BufferGeometry();
+  const tipPos = new Float32Array(SN * 3);
+  tipGeo.setAttribute('position', new T.BufferAttribute(tipPos, 3));
+  const tipMat = new T.PointsMaterial({ color: 0x9fe9ff, size: 0.16, transparent: true, opacity: 0.9 });
+  scene.add(new T.Points(tipGeo, tipMat));
 
   function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cw = canvas.clientWidth || (canvas.parentNode && canvas.parentNode.clientWidth) || window.innerWidth;
-    const ch = canvas.clientHeight || 300;
-    W = canvas.width = Math.max(1, Math.round(cw * dpr));
-    H = canvas.height = Math.max(1, Math.round(ch * dpr));
+    const w = canvas.clientWidth || (canvas.parentNode && canvas.parentNode.clientWidth) || window.innerWidth;
+    const h = canvas.clientHeight || 300;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
   }
-  function makeStrands() {
-    strands = [];
-    const n = Math.max(18, Math.round((W / dpr) / 32));
-    for (let i = 0; i < n; i++) {
-      const p = Math.random();
-      strands.push({
-        x: Math.random(),
-        depth: 0.4 + Math.random() * 0.58,
-        h: 0.16 + Math.random() * 0.52,
-        ph: Math.random() * 6.28,
-        dash: Math.random() < 0.45,
-        col: p < 0.12 ? '168,85,247' : (p < 0.42 ? '150,210,255' : '90,200,235'),
-      });
-    }
-  }
-  function heightAt(cx, tt) {
-    return Math.sin(cx * 8 + t) * 0.5
-         + Math.sin(cx * 17 - t * 0.7) * 0.18
-         + Math.sin(cx * 4 + tt * 3.2 + t * 0.6) * 0.42;
-  }
-  function rowY(tt) { const hy = H * HY; return hy + (H - hy) * Math.pow(tt, 1.7); }
-  function surfY(cx, tt) { return rowY(tt) - heightAt(cx, tt) * H * 0.085 * (0.3 + tt); }
-
+  let t = 0;
   function frame() {
-    ctx.clearRect(0, 0, W, H);
-    ctx.setLineDash([]);
-    // horizontal wave contours, full width, bunching toward the horizon
-    for (let r = 0; r < ROWS; r++) {
-      const tt = r / (ROWS - 1);
-      ctx.beginPath();
+    t += 0.018;
+    for (let i = 0; i < lines.length; i++) {
+      const L = lines[i];
+      const z = -(L.r / (ROWS - 1)) * SPANZ;
       for (let c = 0; c <= COLS; c++) {
-        const cx = c / COLS, sx = cx * W, sy = surfY(cx, tt);
-        if (c === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        const x = (c / COLS - 0.5) * SPANX;
+        L.pos[c * 3] = x; L.pos[c * 3 + 1] = waveY(x, z, t); L.pos[c * 3 + 2] = z;
       }
-      ctx.strokeStyle = 'rgba(96,185,232,' + (0.04 + 0.5 * tt) + ')';
-      ctx.lineWidth = dpr * (0.5 + 0.6 * tt);
-      ctx.stroke();
+      L.g.attributes.position.needsUpdate = true;
     }
-    // faint vertical mesh
-    for (let c = 0; c <= COLS; c += 5) {
-      const cx = c / COLS;
-      ctx.beginPath();
-      for (let r = 0; r < ROWS; r++) {
-        const tt = r / (ROWS - 1), sy = surfY(cx, tt);
-        if (r === 0) ctx.moveTo(cx * W, sy); else ctx.lineTo(cx * W, sy);
-      }
-      ctx.strokeStyle = 'rgba(70,150,200,0.07)';
-      ctx.lineWidth = dpr * 0.5;
-      ctx.stroke();
+    for (let i = 0; i < SN; i++) {
+      const s = strandData[i];
+      const by = waveY(s.x, s.z, t);
+      strandPos[i * 6] = s.x; strandPos[i * 6 + 1] = by; strandPos[i * 6 + 2] = s.z;
+      strandPos[i * 6 + 3] = s.x; strandPos[i * 6 + 4] = by + s.h; strandPos[i * 6 + 5] = s.z;
+      tipPos[i * 3] = s.x; tipPos[i * 3 + 1] = by + s.h; tipPos[i * 3 + 2] = s.z;
     }
-    // vertical strands (solid + dotted) rising from the sea, animated
-    strands.forEach((s) => {
-      const sx = s.x * W;
-      const baseY = surfY(s.x, s.depth);
-      const topY = baseY - s.h * H;
-      const fl = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * 2 + s.ph));
-      const near = 0.45 + 0.55 * s.depth;
-      ctx.strokeStyle = 'rgba(' + s.col + ',' + (fl * 0.8 * near) + ')';
-      ctx.lineWidth = dpr * (0.9 * near);
-      if (s.dash) { ctx.setLineDash([dpr * 1.6, dpr * 7]); ctx.lineDashOffset = -(t * 42); }
-      else { ctx.setLineDash([]); }
-      ctx.beginPath(); ctx.moveTo(sx, baseY); ctx.lineTo(sx, topY); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(' + s.col + ',' + (fl * near) + ')';
-      ctx.beginPath(); ctx.arc(sx, topY, dpr * 1.7 * near, 0, Math.PI * 2); ctx.fill();
-    });
-    t += 0.012;
+    strandGeo.attributes.position.needsUpdate = true;
+    tipGeo.attributes.position.needsUpdate = true;
+    tipMat.opacity = 0.6 + 0.4 * Math.sin(t * 3);
+    renderer.render(scene, camera);
     if (!reduced) requestAnimationFrame(frame);
   }
-
-  size(); makeStrands(); frame();
-  let rt;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); makeStrands(); }, 150); });
-  addEventListener('load', () => { size(); makeStrands(); });
-  if (window.ResizeObserver) { try { new ResizeObserver(() => { size(); makeStrands(); }).observe(canvas); } catch (e) {} }
+  size(); frame();
+  addEventListener('resize', size);
+  addEventListener('load', size);
+  if (window.ResizeObserver) { try { new ResizeObserver(size).observe(canvas); } catch (e) {} }
 })();

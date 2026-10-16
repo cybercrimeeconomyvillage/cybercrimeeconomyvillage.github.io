@@ -832,3 +832,7 @@ body { line-height: 1.55; }
 .stats { background: rgba(15,17,26,0.58); }
 .page-hero { background: rgba(15,17,26,0.38); }
 .site-footer { background: rgba(8,10,15,0.58); }
+
+/* ============ Footer wave banner ============ */
+.footer-wave { display: block; width: 100%; max-height: 280px; object-fit: cover; object-position: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.site-footer { padding-top: 0; }

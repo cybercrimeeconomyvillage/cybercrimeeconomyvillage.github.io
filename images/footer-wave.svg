@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" fill="none" role="img" aria-label="CyberCrime Economy Village mark glowing over a wave-grid landscape">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#0e2440"/><stop offset="45%" stop-color="#081322"/><stop offset="100%" stop-color="#05070d"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#22d3d8" stop-opacity="0.5"/><stop offset="40%" stop-color="#2b6cff" stop-opacity="0.18"/><stop offset="100%" stop-color="#22d3d8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mark" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="55%" stop-color="#9fe9ec"/><stop offset="100%" stop-color="#22d3d8"/>
+    </radialGradient>
+    <style>
+      .s1,.s2,.s3,.s4,.s5,.s6{animation:flick 2.6s ease-in-out infinite}
+      .s2{animation-delay:-.45s}.s3{animation-delay:-.9s}.s4{animation-delay:-1.3s}.s5{animation-delay:-1.75s}.s6{animation-delay:-2.2s}
+      @keyframes flick{0%,100%{opacity:.3}50%{opacity:1}}
+      .mark{transform-box:fill-box;transform-origin:center;animation:glow 3.4s ease-in-out infinite}
+      @keyframes glow{0%,100%{filter:drop-shadow(0 0 7px rgba(34,211,216,.5));transform:scale(1)}50%{filter:drop-shadow(0 0 20px rgba(34,211,216,.95));transform:scale(1.03)}}
+      .halo{animation:ha 3.4s ease-in-out infinite}@keyframes ha{0%,100%{opacity:.8}50%{opacity:1}}
+      @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+    </style>
+  </defs>
+
+  <rect width="1600" height="400" fill="url(#sky)"/>
+
+  <!-- wave-grid terrain: wavy horizontal contours -->
+  <g stroke="#1d5f74" stroke-width="1" opacity="0.55" fill="none">
+    <path d="M0 366 C 320 346 520 388 800 360 S 1320 344 1600 368"/>
+    <path d="M0 350 C 320 331 520 372 800 345 S 1320 330 1600 352"/>
+    <path d="M0 334 C 320 317 520 354 800 330 S 1320 318 1600 336"/>
+    <path d="M0 318 C 320 304 540 338 800 316 S 1320 306 1600 320"/>
+    <path d="M0 302 C 340 292 540 322 800 302 S 1320 296 1600 304"/>
+    <path d="M0 286 C 340 280 560 304 800 288 S 1320 285 1600 288"/>
+    <path d="M0 272 C 360 268 560 286 800 274 S 1320 272 1600 272"/>
+  </g>
+  <!-- converging verticals for perspective -->
+  <g stroke="#164a5c" stroke-width="1" opacity="0.4">
+    <line x1="80" y1="372" x2="368" y2="268"/><line x1="260" y1="378" x2="452" y2="268"/><line x1="440" y1="382" x2="536" y2="268"/><line x1="620" y1="384" x2="620" y2="268"/>
+    <line x1="980" y1="384" x2="980" y2="268"/><line x1="1160" y1="382" x2="1064" y2="268"/><line x1="1340" y1="378" x2="1148" y2="268"/><line x1="1520" y1="372" x2="1232" y2="268"/>
+  </g>
+
+  <!-- vertical light strands rising from the terrain -->
+  <g stroke-width="1.5">
+    <g class="s1" stroke="#22d3d8"><line x1="110" y1="360" x2="110" y2="196"/><circle cx="110" cy="196" r="2.4" fill="#22d3d8"/></g>
+    <g class="s3" stroke="#2f6b7a"><line x1="150" y1="358" x2="150" y2="250"/><circle cx="150" cy="250" r="2" fill="#2f6b7a"/></g>
+    <g class="s5" stroke="#8bd3ff"><line x1="196" y1="356" x2="196" y2="150"/><circle cx="196" cy="150" r="2.4" fill="#8bd3ff"/></g>
+    <g class="s2" stroke="#22d3d8"><line x1="242" y1="354" x2="242" y2="228"/><circle cx="242" cy="228" r="2" fill="#22d3d8"/></g>
+    <g class="s4" stroke="#2f6b7a"><line x1="288" y1="352" x2="288" y2="286"/></g>
+    <g class="s6" stroke="#a855f7"><line x1="330" y1="350" x2="330" y2="120"/><circle cx="330" cy="120" r="2.6" fill="#a855f7"/></g>
+    <g class="s1" stroke="#2f6b7a"><line x1="372" y1="348" x2="372" y2="262"/></g>
+    <g class="s3" stroke="#22d3d8"><line x1="416" y1="346" x2="416" y2="180"/><circle cx="416" cy="180" r="2.2" fill="#22d3d8"/></g>
+    <g class="s5" stroke="#8bd3ff"><line x1="460" y1="344" x2="460" y2="232"/><circle cx="460" cy="232" r="2" fill="#8bd3ff"/></g>
+    <g class="s2" stroke="#2f6b7a"><line x1="506" y1="342" x2="506" y2="300"/></g>
+    <g class="s4" stroke="#22d3d8"><line x1="548" y1="340" x2="548" y2="150"/><circle cx="548" cy="150" r="2.4" fill="#22d3d8"/></g>
+    <g class="s6" stroke="#2f6b7a"><line x1="592" y1="338" x2="592" y2="258"/></g>
+    <g class="s1" stroke="#8bd3ff"><line x1="636" y1="336" x2="636" y2="206"/><circle cx="636" cy="206" r="2.2" fill="#8bd3ff"/></g>
+    <g class="s3" stroke="#2f6b7a"><line x1="680" y1="336" x2="680" y2="288"/></g>
+    <g class="s5" stroke="#22d3d8"><line x1="922" y1="336" x2="922" y2="196"/><circle cx="922" cy="196" r="2.2" fill="#22d3d8"/></g>
+    <g class="s2" stroke="#2f6b7a"><line x1="966" y1="338" x2="966" y2="290"/></g>
+    <g class="s4" stroke="#a855f7"><line x1="1010" y1="340" x2="1010" y2="140"/><circle cx="1010" cy="140" r="2.6" fill="#a855f7"/></g>
+    <g class="s6" stroke="#8bd3ff"><line x1="1054" y1="342" x2="1054" y2="224"/><circle cx="1054" cy="224" r="2" fill="#8bd3ff"/></g>
+    <g class="s1" stroke="#2f6b7a"><line x1="1098" y1="344" x2="1098" y2="268"/></g>
+    <g class="s3" stroke="#22d3d8"><line x1="1142" y1="346" x2="1142" y2="178"/><circle cx="1142" cy="178" r="2.4" fill="#22d3d8"/></g>
+    <g class="s5" stroke="#2f6b7a"><line x1="1186" y1="348" x2="1186" y2="296"/></g>
+    <g class="s2" stroke="#8bd3ff"><line x1="1230" y1="350" x2="1230" y2="214"/><circle cx="1230" cy="214" r="2.2" fill="#8bd3ff"/></g>
+    <g class="s4" stroke="#22d3d8"><line x1="1276" y1="352" x2="1276" y2="158"/><circle cx="1276" cy="158" r="2.4" fill="#22d3d8"/></g>
+    <g class="s6" stroke="#2f6b7a"><line x1="1320" y1="354" x2="1320" y2="256"/></g>
+    <g class="s1" stroke="#a855f7"><line x1="1364" y1="356" x2="1364" y2="188"/><circle cx="1364" cy="188" r="2.4" fill="#a855f7"/></g>
+    <g class="s3" stroke="#2f6b7a"><line x1="1408" y1="358" x2="1408" y2="276"/></g>
+    <g class="s5" stroke="#8bd3ff"><line x1="1452" y1="360" x2="1452" y2="222"/><circle cx="1452" cy="222" r="2" fill="#8bd3ff"/></g>
+    <g class="s2" stroke="#22d3d8"><line x1="1496" y1="362" x2="1496" y2="200"/><circle cx="1496" cy="200" r="2.2" fill="#22d3d8"/></g>
+  </g>
+
+  <!-- central glowing mark -->
+  <ellipse class="halo" cx="800" cy="168" rx="240" ry="150" fill="url(#halo)"/>
+  <g class="mark" transform="translate(800,168)">
+    <polygon points="0,-48 42,-24 42,24 0,48 -42,24 -42,-24" fill="url(#mark)" fill-opacity="0.22" stroke="#eafcff" stroke-width="2.6"/>
+    <rect x="-17" y="-3" width="34" height="27" rx="4" fill="none" stroke="#eafcff" stroke-width="3"/>
+    <path d="M-9 -3 v-7 a9 9 0 0 1 18 0 v7" fill="none" stroke="#eafcff" stroke-width="3"/>
+    <circle cx="0" cy="11" r="3.2" fill="#eafcff"/>
+  </g>
+  <text x="800" y="250" text-anchor="middle" font-family="monospace" font-size="15" letter-spacing="4" fill="#9fe9ec" opacity="0.85">CYBERCRIME ECONOMY VILLAGE</text>
+</svg>

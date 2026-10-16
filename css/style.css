@@ -877,3 +877,9 @@ img, svg, canvas, video, table, pre { max-width: 100%; }
 /* clean footer spacing (no wave band) */
 .site-footer { padding-top: 44px; }
 .footer-card { margin-top: 0; }
+
+/* wave band restored: flush to top of footer, links card below it */
+.site-footer { padding-top: 0; }
+.footer-card { margin-top: 30px; }
+/* safety wrapper so a wide table can never push the page wider than the screen */
+.table-wrap { width: 100%; overflow-x: auto; }

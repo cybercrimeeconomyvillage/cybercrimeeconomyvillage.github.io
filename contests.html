@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contests - CyberCrime Economy Village</title>
 <meta name="description" content="CyberCrime Economy Village contests: the Underground Exchange CTF and Follow the Money, our own original challenges on the economics of cybercrime.">
-<link rel="stylesheet" href="css/style.css?v=202610161032">
+<link rel="stylesheet" href="css/style.css?v=20261016104147">
 </head>
 <body>
 
@@ -114,7 +114,7 @@
       <p class="section-index">/ 03 - Scoreboards</p>
       <h2>Live Scoreboard</h2>
       <p class="lead">[[ Replace with a real embedded CTF scoreboard (e.g. CTFd's public scoreboard widget) once your platform is set up. Static placeholder shown below. ]]</p>
-      <table class="leaderboard">
+      <div class="table-wrap"><table class="leaderboard">
         <thead>
           <tr><th>Rank</th><th>Team</th><th>Category Leader</th><th>Points</th></tr>
         </thead>
@@ -125,14 +125,17 @@
           <tr><td>4</td><td>[[ Team Name ]]</td><td>RaaS Ops</td><td>[[ 0 ]]</td></tr>
           <tr><td>5</td><td>[[ Team Name ]]</td><td>Follow the Money</td><td>[[ 0 ]]</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="footer-wave-full">
+    <canvas class="footer-wave" aria-hidden="true"></canvas>
+    <div class="footer-wave-mark"><img src="images/logo.svg" alt="" aria-hidden="true"><span>CYBERCRIME ECONOMY VILLAGE</span></div>
+  </div>  <div class="container">
     <div class="footer-card">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -177,6 +180,7 @@
     <p class="muted small">&copy; 2027 CyberCrime Economy Village. All rights reserved.</p>
   </div>
 </footer>
-<script src="js/script.js?v=202610161032"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/script.js?v=20261016104147"></script>
 </body>
 </html>

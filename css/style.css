@@ -843,7 +843,7 @@ body { line-height: 1.55; }
   background: radial-gradient(ellipse 55% 95% at 50% 22%, rgba(34,211,216,0.13), rgba(10,20,40,0.4) 52%, #06080e 86%);
 }
 .footer-wave { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.footer-wave-mark { position: absolute; left: 50%; top: 44%; transform: translate(-50%,-50%); text-align: center; pointer-events: none; }
+.footer-wave-mark { position: absolute; left: 50%; top: 32%; transform: translate(-50%,-50%); text-align: center; pointer-events: none; }
 .footer-wave-mark img { width: 56px; height: 56px; animation: fw-glow 3.4s ease-in-out infinite; }
 .footer-wave-mark span { display: block; margin-top: 10px; font-family: var(--mono); letter-spacing: 4px; font-size: 0.72rem; color: #cfeff1; white-space: nowrap; }
 @keyframes fw-glow { 0%,100% { filter: drop-shadow(0 0 8px rgba(34,211,216,0.6)); } 50% { filter: drop-shadow(0 0 22px rgba(34,211,216,1)); } }

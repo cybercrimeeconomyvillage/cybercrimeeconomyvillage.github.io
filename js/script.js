@@ -242,7 +242,7 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   if (!canvas) return;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ctx = canvas.getContext('2d');
-  const COLS = 96, ROWS = 52;
+  const COLS = 120, ROWS = 60, HY = 0.42;
   let W = 0, H = 0, dpr = 1, t = 0, strands = [];
 
   function size() {
@@ -254,68 +254,69 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   }
   function makeStrands() {
     strands = [];
-    const n = Math.max(12, Math.round((W / dpr) / 46));
+    const n = Math.max(18, Math.round((W / dpr) / 32));
     for (let i = 0; i < n; i++) {
       const p = Math.random();
       strands.push({
         x: Math.random(),
-        h: 0.3 + Math.random() * 0.55,
+        depth: 0.4 + Math.random() * 0.58,
+        h: 0.16 + Math.random() * 0.52,
         ph: Math.random() * 6.28,
-        col: p < 0.12 ? '168,85,247' : (p < 0.4 ? '150,210,255' : '34,211,216'),
+        dash: Math.random() < 0.45,
+        col: p < 0.12 ? '168,85,247' : (p < 0.42 ? '150,210,255' : '90,200,235'),
       });
     }
   }
-  // smooth rolling-hills height field (mostly a function of x, so contours stay parallel)
-  function heightAt(cx, r) {
-    const wx = cx - 0.5;
-    return Math.sin(wx * 6.5 + t * 0.9) * 0.6
-         + Math.sin(wx * 12.0 - t * 0.6) * 0.2
-         + Math.sin(wx * 2.3 + r * 0.08 + t * 0.5) * 0.3;
+  function heightAt(cx, tt) {
+    return Math.sin(cx * 8 + t) * 0.5
+         + Math.sin(cx * 17 - t * 0.7) * 0.18
+         + Math.sin(cx * 4 + tt * 3.2 + t * 0.6) * 0.42;
   }
-  function pt(c, r) {
-    const cx = c / COLS, tt = r / (ROWS - 1);
-    const hy = H * 0.16;
-    const rowY = hy + (H - hy) * Math.pow(tt, 2.0);
-    const spread = 0.08 + 1.15 * tt;
-    const amp = H * 0.12 * (0.22 + tt);
-    const sx = W * 0.5 + (cx - 0.5) * W * spread;
-    const sy = rowY - heightAt(cx, r) * amp;
-    return [sx, sy, tt];
-  }
+  function rowY(tt) { const hy = H * HY; return hy + (H - hy) * Math.pow(tt, 1.7); }
+  function surfY(cx, tt) { return rowY(tt) - heightAt(cx, tt) * H * 0.085 * (0.3 + tt); }
+
   function frame() {
     ctx.clearRect(0, 0, W, H);
+    ctx.setLineDash([]);
+    // horizontal wave contours, full width, bunching toward the horizon
     for (let r = 0; r < ROWS; r++) {
+      const tt = r / (ROWS - 1);
       ctx.beginPath();
-      let tt = 0;
       for (let c = 0; c <= COLS; c++) {
-        const p = pt(c, r); tt = p[2];
-        if (c === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        const cx = c / COLS, sx = cx * W, sy = surfY(cx, tt);
+        if (c === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       }
-      ctx.strokeStyle = 'rgba(96,180,228,' + (0.05 + 0.46 * tt) + ')';
+      ctx.strokeStyle = 'rgba(96,185,232,' + (0.04 + 0.5 * tt) + ')';
       ctx.lineWidth = dpr * (0.5 + 0.6 * tt);
       ctx.stroke();
     }
-    for (let c = 0; c <= COLS; c += 4) {
+    // faint vertical mesh
+    for (let c = 0; c <= COLS; c += 5) {
+      const cx = c / COLS;
       ctx.beginPath();
       for (let r = 0; r < ROWS; r++) {
-        const p = pt(c, r);
-        if (r === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        const tt = r / (ROWS - 1), sy = surfY(cx, tt);
+        if (r === 0) ctx.moveTo(cx * W, sy); else ctx.lineTo(cx * W, sy);
       }
-      ctx.strokeStyle = 'rgba(70,150,200,0.09)';
+      ctx.strokeStyle = 'rgba(70,150,200,0.07)';
       ctx.lineWidth = dpr * 0.5;
       ctx.stroke();
     }
-    const hy = H * 0.16, baseR = 0.8;
-    const baseY = hy + (H - hy) * Math.pow(baseR, 2.0);
+    // vertical strands (solid + dotted) rising from the sea, animated
     strands.forEach((s) => {
       const sx = s.x * W;
-      const topY = baseY - s.h * H * 0.62;
-      const fl = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2 + s.ph));
-      ctx.strokeStyle = 'rgba(' + s.col + ',' + (fl * 0.7) + ')';
-      ctx.lineWidth = dpr;
+      const baseY = surfY(s.x, s.depth);
+      const topY = baseY - s.h * H;
+      const fl = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * 2 + s.ph));
+      const near = 0.45 + 0.55 * s.depth;
+      ctx.strokeStyle = 'rgba(' + s.col + ',' + (fl * 0.8 * near) + ')';
+      ctx.lineWidth = dpr * (0.9 * near);
+      if (s.dash) { ctx.setLineDash([dpr * 1.6, dpr * 7]); ctx.lineDashOffset = -(t * 42); }
+      else { ctx.setLineDash([]); }
       ctx.beginPath(); ctx.moveTo(sx, baseY); ctx.lineTo(sx, topY); ctx.stroke();
-      ctx.fillStyle = 'rgba(' + s.col + ',' + fl + ')';
-      ctx.beginPath(); ctx.arc(sx, topY, dpr * 1.7, 0, Math.PI * 2); ctx.fill();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(' + s.col + ',' + (fl * near) + ')';
+      ctx.beginPath(); ctx.arc(sx, topY, dpr * 1.7 * near, 0, Math.PI * 2); ctx.fill();
     });
     t += 0.012;
     if (!reduced) requestAnimationFrame(frame);

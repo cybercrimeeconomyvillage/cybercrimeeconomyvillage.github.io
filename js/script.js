@@ -247,8 +247,8 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   const scene = new T.Scene();
   scene.fog = new T.FogExp2(0x05070d, 0.05);
   const camera = new T.PerspectiveCamera(58, 2, 0.1, 140);
-  camera.position.set(0, 3.4, 11);
-  camera.lookAt(0, -1.4, -12);
+  camera.position.set(0, 7, 8);
+  camera.lookAt(0, -3, -30);
 
   const COLS = 180, ROWS = 120, SPANX = 52, SPANZ = 48;
   const waveMat = new T.LineBasicMaterial({ color: 0x45b1e6, transparent: true, opacity: 0.5 });
@@ -272,7 +272,7 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   const SN = 120;
   const strandData = [];
   for (let i = 0; i < SN; i++) {
-    strandData.push({ x: (Math.random() - 0.5) * SPANX * 0.92, z: -Math.random() * SPANZ * 0.82, h: 1.1 + Math.random() * 4.2 });
+    strandData.push({ x: (Math.random() - 0.5) * SPANX * 0.92, z: 6 - Math.random() * (SPANZ * 0.92), h: 1.1 + Math.random() * 4.2 });
   }
   const strandGeo = new T.BufferGeometry();
   const strandPos = new Float32Array(SN * 2 * 3);
@@ -295,7 +295,7 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
     t += 0.018;
     for (let i = 0; i < lines.length; i++) {
       const L = lines[i];
-      const z = -(L.r / (ROWS - 1)) * SPANZ;
+      const z = 6 - (L.r / (ROWS - 1)) * (SPANZ + 6);
       for (let c = 0; c <= COLS; c++) {
         const x = (c / COLS - 0.5) * SPANX;
         L.pos[c * 3] = x; L.pos[c * 3 + 1] = waveY(x, z, t); L.pos[c * 3 + 2] = z;

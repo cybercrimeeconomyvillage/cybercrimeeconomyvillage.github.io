@@ -840,7 +840,7 @@ body { line-height: 1.55; }
   width: 100%;
   height: 300px;
   overflow: hidden;
-  background: radial-gradient(ellipse 55% 95% at 50% 22%, rgba(34,211,216,0.13), rgba(10,20,40,0.4) 52%, #06080e 86%);
+  background: radial-gradient(ellipse 62% 100% at 50% 26%, rgba(78,166,255,0.24), rgba(14,30,62,0.5) 50%, #05070e 86%);
 }
 .footer-wave { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .footer-wave-mark { position: absolute; left: 50%; top: 32%; transform: translate(-50%,-50%); text-align: center; pointer-events: none; }

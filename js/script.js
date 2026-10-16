@@ -245,13 +245,13 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   const scene = new T.Scene();
-  scene.fog = new T.FogExp2(0x05070d, 0.05);
+  scene.fog = new T.FogExp2(0x060b18, 0.042);
   const camera = new T.PerspectiveCamera(58, 2, 0.1, 140);
   camera.position.set(0, 7, 8);
   camera.lookAt(0, -3, -30);
 
   const COLS = 180, ROWS = 120, SPANX = 52, SPANZ = 48;
-  const waveMat = new T.LineBasicMaterial({ color: 0x45b1e6, transparent: true, opacity: 0.5 });
+  const waveMat = new T.LineBasicMaterial({ color: 0x4ea6ff, transparent: true, opacity: 0.62 });
   const lines = [];
   const grp = new T.Group();
   for (let r = 0; r < ROWS; r++) {
@@ -264,9 +264,9 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   scene.add(grp);
 
   function waveY(x, z, t) {
-    return Math.sin(x * 0.3 + t) * 0.7
-         + Math.sin(z * 0.35 + t * 0.8) * 0.6
-         + Math.sin((x * 0.6 + z * 0.4) - t * 0.5) * 0.5;
+    return Math.sin(x * 0.3 + t) * 1.0
+         + Math.sin(z * 0.35 + t * 0.8) * 0.75
+         + Math.sin((x * 0.6 + z * 0.4) - t * 0.5) * 0.65;
   }
 
   const SN = 120;
@@ -277,11 +277,11 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   const strandGeo = new T.BufferGeometry();
   const strandPos = new Float32Array(SN * 2 * 3);
   strandGeo.setAttribute('position', new T.BufferAttribute(strandPos, 3));
-  scene.add(new T.LineSegments(strandGeo, new T.LineBasicMaterial({ color: 0x8bd3ff, transparent: true, opacity: 0.42 })));
+  scene.add(new T.LineSegments(strandGeo, new T.LineBasicMaterial({ color: 0xadd8ff, transparent: true, opacity: 0.6 })));
   const tipGeo = new T.BufferGeometry();
   const tipPos = new Float32Array(SN * 3);
   tipGeo.setAttribute('position', new T.BufferAttribute(tipPos, 3));
-  const tipMat = new T.PointsMaterial({ color: 0x9fe9ff, size: 0.16, transparent: true, opacity: 0.9 });
+  const tipMat = new T.PointsMaterial({ color: 0xcdecff, size: 0.2, transparent: true, opacity: 1 });
   scene.add(new T.Points(tipGeo, tipMat));
 
   function size() {
@@ -319,4 +319,19 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   addEventListener('resize', size);
   addEventListener('load', size);
   if (window.ResizeObserver) { try { new ResizeObserver(size).observe(canvas); } catch (e) {} }
+})();
+
+/* ---------- Safety: clamp anything wider than the viewport (prevents a page rendering scaled) ---------- */
+(function clampOverflow() {
+  function fix() {
+    const vw = document.documentElement.clientWidth;
+    document.querySelectorAll('body *').forEach(function (e) {
+      if (e.id === 'bgCanvas') return;
+      const r = e.getBoundingClientRect();
+      if (r.width > vw + 0.5) { e.style.maxWidth = vw + 'px'; e.style.overflowX = 'hidden'; }
+    });
+  }
+  addEventListener('load', fix);
+  addEventListener('resize', function () { setTimeout(fix, 120); });
+  if (document.readyState !== 'loading') fix();
 })();

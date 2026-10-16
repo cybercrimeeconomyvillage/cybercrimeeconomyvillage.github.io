@@ -861,3 +861,15 @@ body { line-height: 1.55; }
 /* footer polish: no stray line, no horizontal overflow (keeps footer wave identical across pages) */
 html, body { overflow-x: hidden; }
 .footer-bottom { border-top: none; padding-top: 8px; }
+
+/* ===== prevent horizontal overflow (fixes pages rendering scaled/off, e.g. contests/events) ===== */
+img, svg, canvas, video, table, pre { max-width: 100%; }
+.leaderboard { table-layout: fixed; }
+.leaderboard th, .leaderboard td { overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 821px) {
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .section-split { grid-template-columns: minmax(0, 1fr) 300px; }
+  .section-split > * { min-width: 0; }
+}

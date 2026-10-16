@@ -873,3 +873,7 @@ img, svg, canvas, video, table, pre { max-width: 100%; }
   .section-split { grid-template-columns: minmax(0, 1fr) 300px; }
   .section-split > * { min-width: 0; }
 }
+
+/* clean footer spacing (no wave band) */
+.site-footer { padding-top: 44px; }
+.footer-card { margin-top: 0; }

@@ -857,3 +857,7 @@ body { line-height: 1.55; }
 .footer-card .footer-grid { padding: 0; }
 @media (max-width: 640px) { .footer-wave-full { height: 230px; } .footer-card { padding: 26px 20px; } }
 @media (prefers-reduced-motion: reduce) { .footer-wave-mark img { animation: none; } }
+
+/* footer polish: no stray line, no horizontal overflow (keeps footer wave identical across pages) */
+html, body { overflow-x: hidden; }
+.footer-bottom { border-top: none; padding-top: 8px; }

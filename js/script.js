@@ -242,79 +242,82 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   if (!canvas) return;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ctx = canvas.getContext('2d');
-  const COLS = 70, ROWS = 42;
+  const COLS = 96, ROWS = 52;
   let W = 0, H = 0, dpr = 1, t = 0, strands = [];
 
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const r = canvas.getBoundingClientRect();
-    W = canvas.width = Math.max(1, Math.floor(r.width * dpr));
-    H = canvas.height = Math.max(1, Math.floor(r.height * dpr));
+    const cw = canvas.clientWidth || (canvas.parentNode && canvas.parentNode.clientWidth) || window.innerWidth;
+    const ch = canvas.clientHeight || 300;
+    W = canvas.width = Math.max(1, Math.round(cw * dpr));
+    H = canvas.height = Math.max(1, Math.round(ch * dpr));
   }
   function makeStrands() {
     strands = [];
-    const n = Math.max(10, Math.round((W / dpr) / 48));
+    const n = Math.max(12, Math.round((W / dpr) / 46));
     for (let i = 0; i < n; i++) {
-      const pick = Math.random();
+      const p = Math.random();
       strands.push({
         x: Math.random(),
-        h: 0.22 + Math.random() * 0.5,
+        h: 0.3 + Math.random() * 0.55,
         ph: Math.random() * 6.28,
-        col: pick < 0.14 ? '168,85,247' : (pick < 0.4 ? '139,211,255' : '34,211,216'),
+        col: p < 0.12 ? '168,85,247' : (p < 0.4 ? '150,210,255' : '34,211,216'),
       });
     }
   }
-  function surfaceY(cx, r, hy, amp) {
-    const tt = r / (ROWS - 1);
-    const y0 = hy + (H - hy) * Math.pow(tt, 1.7);
-    const wave = Math.sin(cx * 9 + t * 1.2 + r * 0.35) * Math.cos(r * 0.5 - t * 0.8) * amp * tt;
-    return y0 - wave * 0.55;
+  // smooth rolling-hills height field (mostly a function of x, so contours stay parallel)
+  function heightAt(cx, r) {
+    const wx = cx - 0.5;
+    return Math.sin(wx * 6.5 + t * 0.9) * 0.6
+         + Math.sin(wx * 12.0 - t * 0.6) * 0.2
+         + Math.sin(wx * 2.3 + r * 0.08 + t * 0.5) * 0.3;
   }
-  function spreadFor(r) { return 0.18 + 0.95 * (r / (ROWS - 1)); }
-
+  function pt(c, r) {
+    const cx = c / COLS, tt = r / (ROWS - 1);
+    const hy = H * 0.16;
+    const rowY = hy + (H - hy) * Math.pow(tt, 2.0);
+    const spread = 0.08 + 1.15 * tt;
+    const amp = H * 0.12 * (0.22 + tt);
+    const sx = W * 0.5 + (cx - 0.5) * W * spread;
+    const sy = rowY - heightAt(cx, r) * amp;
+    return [sx, sy, tt];
+  }
   function frame() {
     ctx.clearRect(0, 0, W, H);
-    const hy = H * 0.30, amp = H * 0.17;
-    // horizontal contours
     for (let r = 0; r < ROWS; r++) {
-      const tt = r / (ROWS - 1), spread = spreadFor(r);
       ctx.beginPath();
+      let tt = 0;
       for (let c = 0; c <= COLS; c++) {
-        const cx = c / COLS;
-        const sx = W * 0.5 + (cx - 0.5) * W * spread;
-        const sy = surfaceY(cx, r, hy, amp);
-        if (c === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        const p = pt(c, r); tt = p[2];
+        if (c === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
       }
-      ctx.strokeStyle = 'rgba(70,165,215,' + (0.07 + 0.5 * tt) + ')';
-      ctx.lineWidth = dpr * (0.55 + tt * 0.8);
+      ctx.strokeStyle = 'rgba(96,180,228,' + (0.05 + 0.46 * tt) + ')';
+      ctx.lineWidth = dpr * (0.5 + 0.6 * tt);
       ctx.stroke();
     }
-    // vertical mesh lines
-    for (let c = 0; c <= COLS; c += 3) {
-      const cx = c / COLS;
+    for (let c = 0; c <= COLS; c += 4) {
       ctx.beginPath();
       for (let r = 0; r < ROWS; r++) {
-        const sx = W * 0.5 + (cx - 0.5) * W * spreadFor(r);
-        const sy = surfaceY(cx, r, hy, amp);
-        if (r === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        const p = pt(c, r);
+        if (r === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
       }
-      ctx.strokeStyle = 'rgba(45,125,175,0.12)';
-      ctx.lineWidth = dpr * 0.6;
+      ctx.strokeStyle = 'rgba(70,150,200,0.09)';
+      ctx.lineWidth = dpr * 0.5;
       ctx.stroke();
     }
-    // vertical light strands rising from the front of the surface
-    const baseY = hy + (H - hy) * 0.86;
+    const hy = H * 0.16, baseR = 0.8;
+    const baseY = hy + (H - hy) * Math.pow(baseR, 2.0);
     strands.forEach((s) => {
       const sx = s.x * W;
-      const topY = baseY - s.h * H * 0.72;
+      const topY = baseY - s.h * H * 0.62;
       const fl = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2 + s.ph));
-      ctx.strokeStyle = 'rgba(' + s.col + ',' + (fl * 0.75) + ')';
+      ctx.strokeStyle = 'rgba(' + s.col + ',' + (fl * 0.7) + ')';
       ctx.lineWidth = dpr;
       ctx.beginPath(); ctx.moveTo(sx, baseY); ctx.lineTo(sx, topY); ctx.stroke();
       ctx.fillStyle = 'rgba(' + s.col + ',' + fl + ')';
-      ctx.beginPath(); ctx.arc(sx, topY, dpr * 1.9, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(sx, topY, dpr * 1.7, 0, Math.PI * 2); ctx.fill();
     });
-    t += 0.015;
+    t += 0.012;
     if (!reduced) requestAnimationFrame(frame);
   }
 

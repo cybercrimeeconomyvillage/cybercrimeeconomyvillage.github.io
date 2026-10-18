@@ -1,85 +1,87 @@
-# CyberCrime Economy Village — Starter Website
+# CyberCrime Economy Village
 
-A free, static, DEF-CON-village-style website with its own angle: cybercrime studied as an economy — how it's supplied, sold, laundered, and disrupted. Plain HTML/CSS/JS, no build tools, no framework. The two contests (Underground Exchange CTF, Follow the Money) and the "Focus Areas" framing are original to this site, not borrowed from any other village.
+A static website for the CyberCrime Economy Village — a community studying the *business* of cybercrime: how it's supplied, priced, laundered, and disrupted. Plain HTML/CSS/JS, no build tools and no framework. The two contests (Underground Exchange CTF, Follow the Money) and the "Focus Areas" framing are original to this site.
+
+## Status
+
+- **Private, not hosted yet — by design.** The site is kept in a private repo and is not published anywhere while village proposals are still in progress. It goes live only once an appearance is accepted and official.
+- **Develop and preview locally** (see below). The private GitHub repo is the backup and version history.
+- Hosting can be switched on later in a couple of minutes with no rework (see "Hosting later").
+
+## Tech
+
+- Hand-written HTML, one shared CSS file (`css/style.css`), one JS file (`js/script.js`).
+- [three.js](https://threejs.org/) is loaded from a CDN on each page for the animated footer wave. Everything else is dependency-free.
+- JS features: scroll-reveal, mobile nav + dropdowns, tab panels, demo form handlers, a full-page particle network (`#bgCanvas`), the typed hero terminal, and the footer wave.
+- No build step. Edit a file, refresh the browser.
 
 ## Site map
 
 | Page | Sections |
 |---|---|
-| `index.html` | Hero, **real infrastructure tracker** (see below), About summary, Focus areas, Events highlight, Contests highlight, Stats, Community links, Sponsors preview |
-| `about.html` | Mission, Team (`#team`), Media/Press (`#media`), Code of Conduct (`#coc`), Contact form (`#contact`) |
-| `events.html` | Talks (`#talks`), Schedule (`#schedule`), Past Events by year (`#past`) |
+| `index.html` | Hero + typed terminal, hero art band, About summary (`#about`), Focus Areas (`#focus`), Programs highlight (`#events-highlight`), Contests highlight (`#contests-highlight`), Stats, Open Calls (`#community`), Sponsors preview (`#sponsors-preview`) |
+| `about.html` | About, Team (`#team`), Media (`#media`), Code of Conduct (`#coc`), Contact (`#contact`) |
+| `events.html` | Upcoming Events (`#upcoming`), Resources (`#resources`), On the Floor (`#village-events`), Past Events by year (`#past`) |
 | `contests.html` | Underground Exchange CTF (`#ctf`), Follow the Money (`#follow-the-money`), Scoreboards (`#scoreboards`) |
 | `volunteers.html` | Why volunteer, open roles, sign-up form |
 | `cfp.html` | Topics wanted, submission guidelines & dates, submission form |
-| `sponsors.html` | Sponsorship tiers & current sponsors (`#sponsors`), Support/donate (`#support`), Merch shop (`#shop`) |
+| `sponsors.html` | Sponsorship tiers & current sponsors (`#sponsors`), Support/donate (`#support`), Shop (`#shop`) |
+| `ethics.html` | Village ethics code & data-handling standard |
 
-All pages share the same header (dropdown nav + social icons) and footer (quick links, about links, follow-us, newsletter signup) — edit both in every file if you rename a section.
+The nav "Home" link is labelled **Welcome CCEV**. Events are intentionally kept on the events page only — they are not duplicated on other pages.
 
-## 1. Customize the content
+All pages share the same header (dropdown nav) and footer (quick links, about links, Connect socials — Discord, LinkedIn, YouTube, GitHub, Signal — and a newsletter signup). If you rename a section, update the nav/footer in every HTML file.
 
-Every placeholder is wrapped in double brackets, e.g. `[[ Replace with... ]]`. Search each HTML file for `[[` to find them all. Also replace:
+## Assets
 
-- `CyberCrime Economy Village` / `CYBERCRIME_ECONOMY_VILLAGE` → your real name
-- Social links in the nav and footer (`#` placeholders) → your real Discord, X/Twitter, LinkedIn, YouTube, GitHub URLs
-- Colors: edit `--accent` / `--accent-2` in `css/style.css` (top of file)
-- Two unused leftover icon files from an earlier draft — `images/icon-liverecon.svg` and `images/icon-forensics.svg` — aren't referenced by any page anymore; delete them if you want a clean file list
+```
+css/style.css              one stylesheet for the whole site
+js/script.js               all behaviour + animations
+images/logo.svg            current site logo (header/footer)
+images/hero-art.svg        hero illustration
+images/fa-*.svg            focus-area icons
+images/art-*.svg           per-page / spot illustrations
+images/icon-*.svg          contest icons
+logo-concept-*.svg         logo design explorations (not used on the site; safe to delete)
+```
 
-## 2. Live map data — how it actually works
+## Customizing the content
 
-The homepage's **"Tracked Botnet Infrastructure"** panel shows *real* data: currently-active botnet command-and-control servers from [abuse.ch's Feodo Tracker](https://feodotracker.abuse.ch/), a free public threat-intel project. This is not fabricated and not client-side randomness — here's the honest architecture and why it's built this way:
+Placeholders are wrapped in double brackets, e.g. `[[ Replace with... ]]` and `[[N]]`. Search each HTML file for `[[` to find them all. The events "Resources" cards and the stat counts are placeholders on purpose.
 
-**The constraint:** no free service exposes a truly real-time (second-by-second) global attack feed directly to a browser. Public threat feeds are (a) not real-time in that sense, and (b) as of mid-2025, abuse.ch requires a free account + "Auth-Key" for all of its feeds — and that key must never be shipped to client-side JavaScript, or anyone could read it out of your page source.
+- Brand colors: edit `--accent` / `--accent-2` / `--gold` at the top of `css/style.css`.
+- Social links in the footer use `#` placeholders — point them at the real Discord / LinkedIn / YouTube / GitHub / Signal.
+- Cache-busting: CSS/JS are linked with a `?v=<timestamp>` query string that gets bumped on each change so browsers don't serve stale files.
 
-**The solution:** a scheduled GitHub Action runs `scripts/fetch_threat_data.py` server-side once an hour. It calls the Feodo Tracker feed with your Auth-Key (kept secret in GitHub, never sent to visitors), keeps only what's needed to plot a map (country, malware family, first-seen date, and a partially-masked IP), and commits the result to `data/threat-feed.json`. The homepage (`js/script.js`) fetches that same-origin JSON file and renders it — real data, refreshed hourly, zero secrets exposed, zero cost.
+## Preview it locally
 
-**If the feed hasn't synced yet:** the panel says so plainly ("No real-time data yet...") instead of showing fake activity. It will also show that message if you open `index.html` directly from disk, since browsers block `fetch()` of local files — this only works once deployed to a real host.
+Python is the simplest option (no install needed on most machines):
 
-### Setup steps (one-time)
+```powershell
+# from the project folder
+python -m http.server 8080 --bind 127.0.0.1
+```
 
-1. Create a free abuse.ch account at [auth.abuse.ch](https://auth.abuse.ch/) (sign in with GitHub/Google/X/LinkedIn), then generate an **Auth-Key** from your profile.
-2. In your GitHub repo: **Settings → Secrets and variables → Actions → New repository secret**. Name it `ABUSECH_AUTH_KEY`, paste the key.
-3. The workflow at `.github/workflows/update-threat-feed.yml` runs automatically every hour once the repo is on GitHub (also triggerable manually from the Actions tab via "Run workflow"). It needs Actions enabled and the repo's default `GITHUB_TOKEN` to have write permission (Settings → Actions → General → Workflow permissions → "Read and write permissions").
-4. First run may take up to an hour on the cron schedule, or trigger it manually to populate `data/threat-feed.json` immediately.
+Then open <http://127.0.0.1:8080/>. It only listens on your machine, so it stays private. Hard-refresh (Ctrl+F5) after edits.
 
-Note: exact Feodo Tracker request parameters can shift over time on abuse.ch's end — if the first run comes back empty, check `feodotracker.abuse.ch`'s current API docs against `scripts/fetch_threat_data.py` and adjust the header/field names if needed.
+You can also just double-click `index.html` to open it via `file://` — fine for layout checks.
 
-**Attribution:** data is courtesy of abuse.ch, used under their public/non-commercial terms — keep the "Source: abuse.ch Feodo Tracker" credit visible on the page.
+## Making the forms real
 
-## 3. Preview it locally
+Every form (contact, volunteer, CFP, newsletter) is a static placeholder that shows a demo alert on submit. Point each `<form>` at a free service like Formspree, a Google Form, or Netlify Forms (if hosted on Netlify) to collect real submissions.
 
-Double-click `index.html` — no server required for the rest of the site. The infrastructure map will show its "not reachable" empty state locally (see above); that's expected until it's deployed.
+## Hosting later
 
-## 4. Host it for free
+When the village is official and you want a live URL, pick one — all free except a custom domain:
 
-All three are $0/month for a site like this, forever, on their free tiers.
+- **GitHub Pages** — because the repo is named `cybercrimeeconomyvillage.github.io`, enabling Pages serves it at `https://cybercrimeeconomyvillage.github.io/`. Free Pages requires a **public** repo; private Pages needs GitHub Pro.
+- **Netlify / Vercel / Cloudflare Pages** — connect the (private) repo and it auto-deploys on every push to a `*.netlify.app` / `*.vercel.app` / `*.pages.dev` URL. Repo can stay private.
+- A **custom domain** (e.g. `cybercrimeeconomyvillage.org`) is the only part that costs money (~$10–20/yr).
 
-### Option A — GitHub Pages (needed anyway, for the Actions workflow above)
-1. Create a free GitHub account and a new repository (e.g. `cybercrime-economy-village`).
-2. Upload all files (`*.html`, `css/`, `js/`, `images/`, `data/`, `scripts/`, `.github/`) to the repo root.
-3. Go to **Settings → Pages**. Set Source to "Deploy from a branch," branch `main`, folder `/ (root)`. Save.
-4. Live in ~1 minute at `https://<your-username>.github.io/cybercrime-economy-village/`.
+With any of these, every `git push` redeploys automatically — no manual step.
 
-### Option B — Cloudflare Pages
-Connect the same GitHub repo under **Workers & Pages → Create → Pages**, or upload the folder manually. You get `https://cybercrime-economy-village.pages.dev` free, with a fast global CDN. (The GitHub Action above still needs the repo on GitHub regardless of where you host the site itself.)
+## Notes
 
-### Option C — Netlify
-**Add new site → Deploy manually** (drag the folder in) or connect the GitHub repo for auto-deploy on every push, including the bot commits from the hourly data-refresh workflow.
-
-## 5. Custom domain (optional, the only part that isn't free)
-
-Hosting is free on all three options above. A custom domain (e.g. `cybercrimeeconomyvillage.org`) costs ~$10–20/year from a registrar — that part isn't avoidable. Staying on the free subdomain (`.github.io` / `.pages.dev` / `.netlify.app`) works fine too.
-
-## 6. Making the forms real
-
-Every form (contact, volunteer sign-up, CFP submission, newsletter) is a static placeholder that shows a demo alert on submit. Point the `<form>` at a free-tier service like **Formspree**, **Netlify Forms** (automatic if hosted on Netlify), or a **Google Form** embed to accept real submissions.
-
-## 7. Why the contests are named what they are
-
-Earlier drafts of this site borrowed contest formats and names from other real DEF CON villages (e.g. "Live Recon"). That's been removed entirely — **Underground Exchange CTF** and **Follow the Money** are original concepts built specifically around the economics angle of this village, not copies of anyone else's contest. Feel free to rename them further, just keep the underlying content your own.
-
-## 8. Going further
-
-- **Avoiding repeated nav/footer HTML:** a static site generator (Hugo, Jekyll, Eleventy) lets you write the header/footer once as a "partial" — still deployed the same free way above.
-- **Real CTF scoreboard:** CTFd (self-hosted, free) or a CTF-as-a-service provider can replace the placeholder table in `contests.html`.
-- **More threat-intel sources:** abuse.ch also runs URLhaus (malware URLs) and ThreatFox (general IOCs) under the same Auth-Key system — `scripts/fetch_threat_data.py` could be extended to blend those in for more variety.
+- **Contests are original.** Underground Exchange CTF and Follow the Money were built specifically around this village's economics angle, not copied from another village.
+- **Reducing repeated nav/footer HTML:** a static site generator (Eleventy, Hugo, Jekyll) lets you write the header/footer once as a partial — still deploys the same free way.
+- **Real CTF scoreboard:** CTFd (self-hosted, free) can replace the placeholder scoreboard table in `contests.html`.

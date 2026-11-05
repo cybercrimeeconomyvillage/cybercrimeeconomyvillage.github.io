@@ -274,7 +274,7 @@ h3 { font-size: 1.15rem; font-family: var(--sans); font-weight: 700; }
 /* Dropdown nav */
 .nav-links { position: relative; }
 .has-dropdown { position: relative; }
-.has-dropdown > a::after { content: " \25BE"; font-size: 0.7em; }
+
 .dropdown {
   position: absolute;
   top: 100%;

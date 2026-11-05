@@ -189,21 +189,21 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
   if (!el) return;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lines = [
-    { t: '# trace laundered funds across a transaction graph', c: 'ok' },
-    { t: 'from collections import deque', c: 'hop' },
+    { t: '$ ransom-trace --wallet bc1q7z..3xkp --depth 4', c: 'cmd' },
+    { t: '[*] Loading UTXO graph... 1,247 txns indexed', c: 'dim' },
+    { t: '[*] Seed: bc1q7z..3xkp  (RaaS affiliate wallet)', c: 'ok' },
+    { t: '    Received : 4.70 BTC  ($298,410 at tx time)', c: 'money' },
+    { t: '    Source   : Victim payout via negotiation portal', c: 'dim' },
+    { t: '    Time     : 2026-09-14 03:12:07 UTC', c: 'dim' },
     { t: '', c: 'cmd' },
-    { t: 'def trace(graph, start, max_hops=4):', c: 'cmd' },
-    { t: '    seen = {start}', c: 'cmd' },
-    { t: '    queue = deque([(start, [start])])', c: 'cmd' },
-    { t: '    while queue:', c: 'cmd' },
-    { t: '        node, path = queue.popleft()', c: 'cmd' },
-    { t: '        if len(path) > max_hops:', c: 'cmd' },
-    { t: '            continue', c: 'cmd' },
-    { t: '        for nxt in graph[node]:', c: 'cmd' },
-    { t: '            if nxt not in seen:', c: 'cmd' },
-    { t: '                seen.add(nxt)', c: 'cmd' },
-    { t: '                queue.append((nxt, path + [nxt]))', c: 'cmd' },
-    { t: '                yield path + [nxt]', c: 'money' },
+    { t: '[+] Hop 1 → bc1qm5..9rvd  2.82 BTC (60% affiliate cut)', c: 'hop' },
+    { t: '[+] Hop 2 → bc1qkf..7tnw  1.88 BTC (40% operator share)', c: 'hop' },
+    { t: '[!] Mixer detected — ChipMixer cluster #4091', c: 'warn' },
+    { t: '[+] Hop 3 → 14a8f..xe2    0.94 BTC (post-mix, OTC desk)', c: 'hop' },
+    { t: '[!] Hop 4 → Exchange deposit flagged', c: 'alert' },
+    { t: '    Status: frozen by compliance — funds seized', c: 'alert' },
+    { t: '', c: 'cmd' },
+    { t: '[DONE] 4 hops · 1 mixer · 1 freeze · trail complete', c: 'ok' },
   ];
 
   if (reduced) { el.textContent = lines.map((l) => l.t).join('\n'); return; }

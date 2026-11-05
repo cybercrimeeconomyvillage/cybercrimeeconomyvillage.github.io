@@ -269,7 +269,7 @@ h3 { font-size: 1.15rem; font-family: var(--sans); font-weight: 700; }
 
 /* ============ Extended design system (multi-page site) ============ */
 
-.brand-logo { width: 26px; height: 26px; vertical-align: -6px; margin-right: 6px; }
+.brand-logo { width: 32px; height: 32px; vertical-align: -8px; margin-right: 8px; border-radius: 50%; object-fit: cover; }
 
 /* Dropdown nav */
 .nav-links { position: relative; }
@@ -844,7 +844,7 @@ body { line-height: 1.55; }
 }
 .footer-wave { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .footer-wave-mark { position: absolute; left: 50%; top: 32%; transform: translate(-50%,-50%); text-align: center; pointer-events: none; }
-.footer-wave-mark img { width: 78px; height: 78px; animation: fw-glow 3s ease-in-out infinite; }
+.footer-wave-mark img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; animation: fw-glow 3s ease-in-out infinite; }
 .footer-wave-mark span { display: block; margin-top: 12px; font-family: var(--mono); letter-spacing: 5px; font-size: 0.84rem; font-weight: 700; color: #eaf6ff; white-space: nowrap; text-shadow: 0 0 14px rgba(120,185,255,0.9), 0 0 4px rgba(255,255,255,0.6); }
 @keyframes fw-glow { 0%,100% { filter: drop-shadow(0 0 10px rgba(90,176,255,0.75)) drop-shadow(0 0 4px rgba(255,255,255,0.55)); } 50% { filter: drop-shadow(0 0 28px rgba(90,176,255,1)) drop-shadow(0 0 12px rgba(255,255,255,0.95)); } }
 .footer-card {

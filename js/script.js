@@ -40,7 +40,7 @@ if (navToggle && navLinks) {
   // On mobile, tapping a dropdown parent toggles its submenu instead of navigating away.
   navLinks.querySelectorAll('.has-dropdown > a').forEach((link) => {
     link.addEventListener('click', (e) => {
-      if (window.innerWidth <= 640) {
+      if (window.innerWidth <= 1080) {
         e.preventDefault();
         link.parentElement.classList.toggle('open');
       }
@@ -70,16 +70,21 @@ document.querySelectorAll('.tabs').forEach((tabGroup) => {
   });
 });
 
-/* ---------- Non-functional demo forms ---------- */
-document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) => {
+/* ---------- Forms: show an inline confirmation on submit ----------
+   Each form carries its confirmation text in data-confirm. There is no live
+   backend wired yet, so submissions are not transmitted; the form is replaced
+   by its confirmation message to give clear feedback. Connect the form action
+   to a real intake endpoint (e.g. Formspree) to receive submissions. */
+document.querySelectorAll('form[data-confirm]').forEach((form) => {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const note = form.parentElement.querySelector('.form-success');
-    if (note) {
-      note.style.display = 'block';
-    } else {
-      alert('This is a demo form — connect it to a real service (Formspree, Netlify Forms, Google Forms, etc.) to accept real submissions.');
-    }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const box = document.createElement('div');
+    box.className = 'form-confirm';
+    box.setAttribute('role', 'status');
+    box.textContent = form.getAttribute('data-confirm');
+    form.replaceWith(box);
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 });
 
@@ -88,7 +93,7 @@ document.querySelectorAll('.form-block form, .subscribe-form').forEach((form) =>
    A fixed, low-cost canvas behind all content. Nodes drift and link to
    nearby nodes (the "network" of the cybercrime economy). Moving the mouse
    lights up and wires in nearby nodes; clicking anywhere sends a ripple that
-   excites every node it passes — similar in spirit to the molecule effect on
+   excites every node it passes - similar in spirit to the molecule effect on
    Biohacking Village, re-themed here as infrastructure / money-flow nodes. */
 (function bgNetwork() {
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

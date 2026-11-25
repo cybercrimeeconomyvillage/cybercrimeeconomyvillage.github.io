@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="800" viewBox="0 0 860 800" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <radialGradient id="vign" cx="50%" cy="44%" r="78%"><stop offset="0" stop-color="#0f2138"/><stop offset="1" stop-color="#04070e"/></radialGradient>
+    <radialGradient id="core" cx="50%" cy="46%" r="58%"><stop offset="0" stop-color="#1aa6ff" stop-opacity=".38"/><stop offset=".55" stop-color="#0a63c8" stop-opacity=".10"/><stop offset="1" stop-color="#0a63c8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="mag" cx="68%" cy="70%" r="60%"><stop offset="0" stop-color="#ff3fb0" stop-opacity=".28"/><stop offset="1" stop-color="#ff3fb0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="coin" cx="38%" cy="30%" r="88%"><stop offset="0" stop-color="#fff4cc"/><stop offset=".32" stop-color="#ffd766"/><stop offset=".7" stop-color="#e0a52f"/><stop offset="1" stop-color="#7f560f"/></radialGradient>
+    <radialGradient id="minicoin" cx="38%" cy="30%" r="85%"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#e2ab38"/><stop offset="1" stop-color="#8a5e14"/></radialGradient>
+    <radialGradient id="bulb" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#dff4ff"/><stop offset=".5" stop-color="#4aa6e8"/><stop offset="1" stop-color="#0b1b2d"/></radialGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset=".5" stop-color="#2b6fb0"/><stop offset="1" stop-color="#0b1725"/></linearGradient>
+    <linearGradient id="goldL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe49c"/><stop offset="1" stop-color="#b9801f"/></linearGradient>
+    <radialGradient id="eye" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd6f4"/><stop offset=".5" stop-color="#ff3fb0"/><stop offset="1" stop-color="#7a0040"/></radialGradient>
+    <filter id="neo" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softsh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".55"/></filter>
+    <path id="tTop" d="M250,400 A180,180 0 0 1 610,400"/>
+    <path id="tBot" d="M610,400 A180,180 0 0 1 250,400"/>
+    <path id="cBin" d="M430,268 A132,132 0 1 0 430,532 A132,132 0 1 0 430,268"/>
+  </defs>
+
+  <rect width="860" height="800" fill="url(#vign)"/>
+  <circle cx="430" cy="400" r="300" fill="url(#core)"/>
+  <circle cx="540" cy="500" r="230" fill="url(#mag)"/>
+
+  <g stroke="#2bc0ff" stroke-width="3" fill="none" opacity=".8" filter="url(#neo)">
+    <polyline points="215,215 215,185 245,185"/><polyline points="645,215 645,185 615,185"/>
+    <polyline points="215,585 215,615 245,615"/><polyline points="645,585 645,615 615,615"/>
+  </g>
+
+  <circle cx="430" cy="400" r="216" fill="none" stroke="#2bc0ff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="10 6"/>
+  <circle cx="430" cy="400" r="210" fill="none" stroke="#ff5bc0" stroke-opacity=".30" stroke-width="2" stroke-dasharray="2 10"/>
+
+  <circle cx="430" cy="400" r="205" fill="none" stroke="#2bc0ff" stroke-width="3" filter="url(#neo)"/>
+  <circle cx="430" cy="400" r="200" fill="none" stroke="#7fe0ff" stroke-width="7" stroke-dasharray="2 15" opacity=".85"/>
+  <circle cx="430" cy="400" r="148" fill="#060e1b"/>
+  <circle cx="430" cy="400" r="148" fill="none" stroke="#2bc0ff" stroke-opacity=".55" stroke-width="2"/>
+  <circle cx="430" cy="400" r="146" fill="url(#core)"/>
+
+  <g font-weight="800" letter-spacing="4" fill="#bfefff" filter="url(#neo)">
+    <text font-size="18" text-anchor="middle"><textPath href="#tTop" startOffset="50%">CYBERCRIME ECONOMY VILLAGE</textPath></text>
+    <text font-size="14" text-anchor="middle"><textPath href="#tBot" startOffset="50%">THE BUSINESS OF CYBERCRIME</textPath></text>
+  </g>
+  <g fill="#ff3fb0" filter="url(#neo)">
+    <rect x="246" y="396" width="10" height="10" transform="rotate(45 250 400)"/>
+    <rect x="606" y="396" width="10" height="10" transform="rotate(45 610 400)"/>
+  </g>
+
+  <text font-size="9" letter-spacing="2" fill="#4aa6e8" opacity=".45" font-family="monospace"><textPath href="#cBin" startOffset="0%">01001011 01100101 01111001 01010010 01100001 01101110 01110011 01101111 01101101 00100100 01000010 01010100 01000011 00101111</textPath></text>
+
+  <g stroke="#36b7ff" stroke-opacity=".40" stroke-width="1.4" fill="none">
+    <line x1="430" y1="400" x2="430" y2="262"/><line x1="430" y1="400" x2="430" y2="538"/>
+    <line x1="430" y1="400" x2="292" y2="400"/><line x1="430" y1="400" x2="568" y2="400"/>
+    <line x1="430" y1="400" x2="332" y2="302"/><line x1="430" y1="400" x2="528" y2="302"/>
+    <line x1="430" y1="400" x2="332" y2="498"/><line x1="430" y1="400" x2="528" y2="498"/>
+    <polygon points="430,352 478,366 492,400 478,434 430,448 382,434 368,400 382,366"/>
+    <polygon points="430,308 495,335 522,400 495,465 430,492 365,465 338,400 365,335"/>
+    <polygon points="430,268 540,304 576,400 540,496 430,532 320,496 284,400 320,304"/>
+  </g>
+  <g stroke="#ff5bc0" stroke-width="2" fill="none" opacity=".8" filter="url(#neo)">
+    <polyline points="372,330 382,344 372,352 384,366"/>
+    <polyline points="492,470 482,458 492,450 480,438"/>
+  </g>
+
+  <g font-size="11" font-weight="800" text-anchor="middle" fill="#3a2708">
+    <circle cx="430" cy="308" r="11" fill="url(#minicoin)" stroke="#8a5e14"/><text x="430" y="312">₿</text>
+    <circle cx="495" cy="335" r="11" fill="url(#minicoin)" stroke="#8a5e14"/><text x="495" y="339">Ξ</text>
+    <circle cx="522" cy="400" r="11" fill="url(#minicoin)" stroke="#8a5e14"/><text x="522" y="404">$</text>
+    <circle cx="495" cy="465" r="11" fill="url(#minicoin)" stroke="#8a5e14"/><text x="495" y="469">¥</text>
+    <circle cx="365" cy="465" r="11" fill="url(#minicoin)" stroke="#8a5e14"/><text x="365" y="469">£</text>
+    <circle cx="338" cy="400" r="11" fill="url(#minicoin)" stroke="#8a5e14"/><text x="338" y="404">₹</text>
+    <circle cx="365" cy="335" r="11" fill="url(#minicoin)" stroke="#8a5e14"/><text x="365" y="339">₩</text>
+  </g>
+
+  <g stroke="url(#goldL)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9" stroke-dasharray="1 7">
+    <path d="M414,482 Q396,508 386,532"/><path d="M446,482 Q464,508 474,532"/>
+  </g>
+  <circle cx="386" cy="534" r="6" fill="url(#minicoin)" stroke="#8a5e14"/>
+  <circle cx="474" cy="534" r="6" fill="url(#minicoin)" stroke="#8a5e14"/>
+
+  <g filter="url(#softsh)">
+    <g fill="none" stroke="url(#leg)" stroke-width="8" stroke-linecap="round">
+      <polyline points="430,382 350,350 318,318"/><polyline points="430,382 342,378 304,372"/>
+      <polyline points="430,386 346,408 310,430"/><polyline points="430,388 362,436 332,466"/>
+      <polyline points="430,382 510,350 542,318"/><polyline points="430,382 518,378 556,372"/>
+      <polyline points="430,386 514,408 550,430"/><polyline points="430,388 498,436 528,466"/>
+    </g>
+    <g fill="none" stroke="#bfeaff" stroke-width="2" stroke-linecap="round" opacity=".85">
+      <polyline points="430,382 350,350 318,318"/><polyline points="430,382 342,378 304,372"/>
+      <polyline points="430,386 346,408 310,430"/><polyline points="430,388 362,436 332,466"/>
+      <polyline points="430,382 510,350 542,318"/><polyline points="430,382 518,378 556,372"/>
+      <polyline points="430,386 514,408 550,430"/><polyline points="430,388 498,436 528,466"/>
+    </g>
+    <g fill="#0b1725" stroke="#5ab0ff" stroke-width="1.5">
+      <rect x="346" y="346" width="7" height="7"/><rect x="338" y="374" width="7" height="7"/>
+      <rect x="342" y="404" width="7" height="7"/><rect x="358" y="432" width="7" height="7"/>
+      <rect x="507" y="346" width="7" height="7"/><rect x="515" y="374" width="7" height="7"/>
+      <rect x="511" y="404" width="7" height="7"/><rect x="495" y="432" width="7" height="7"/>
+    </g>
+    <circle cx="430" cy="442" r="42" fill="url(#coin)" stroke="#7f560f" stroke-width="2"/>
+    <circle cx="430" cy="442" r="42" fill="none" stroke="#8a5e14" stroke-width="4" stroke-dasharray="2 4"/>
+    <circle cx="430" cy="442" r="34" fill="none" stroke="#8a5e14" stroke-opacity=".6" stroke-width="1.5"/>
+    <ellipse cx="416" cy="425" rx="19" ry="11" fill="#fff" opacity=".35"/>
+    <path d="M394,468 A42,42 0 0 0 470,454" fill="none" stroke="#ff8ad4" stroke-width="3" opacity=".55" filter="url(#neo)"/>
+    <path d="M400,414 A42,42 0 0 1 460,414" fill="none" stroke="#8fe3ff" stroke-width="3" opacity=".55" filter="url(#neo)"/>
+    <g stroke="#6b4a10" stroke-width="2" fill="none" stroke-linecap="round">
+      <line x1="430" y1="430" x2="414" y2="422"/><line x1="430" y1="430" x2="446" y2="422"/>
+      <line x1="430" y1="434" x2="412" y2="434"/><line x1="430" y1="434" x2="448" y2="434"/>
+    </g>
+    <circle cx="430" cy="430" r="4" fill="#6b4a10"/>
+    <circle cx="430" cy="448" r="7" fill="#3a2708"/><path d="M426,451 L434,451 L437,466 L423,466 Z" fill="#3a2708"/>
+    <circle cx="430" cy="382" r="27" fill="url(#bulb)" stroke="#1a4a74"/>
+    <ellipse cx="421" cy="372" rx="9" ry="6" fill="#fff" opacity=".4"/>
+    <circle cx="430" cy="357" r="16" fill="url(#bulb)" stroke="#1a4a74"/>
+    <path d="M422,369 L419,383 L426,373 Z" fill="#9fc4ea"/><path d="M438,369 L441,383 L434,373 Z" fill="#9fc4ea"/>
+  </g>
+  <g fill="url(#eye)" filter="url(#neo)">
+    <circle cx="422" cy="352" r="4"/><circle cx="430" cy="350" r="4.5"/><circle cx="438" cy="352" r="4"/>
+    <circle cx="424" cy="361" r="3"/><circle cx="430" cy="362" r="3.3"/><circle cx="436" cy="361" r="3"/>
+  </g>
+
+  <path d="M312,598 L292,612 L312,626 Z" fill="#8a5e14"/>
+  <path d="M548,598 L568,612 L548,626 Z" fill="#8a5e14"/>
+  <path d="M308,596 L552,596 L552,628 L308,628 Z" fill="url(#goldL)" stroke="#7f560f" stroke-width="1.5"/>
+  <path d="M308,628 L324,618 L324,628 Z" fill="#6b4a10"/><path d="M552,628 L536,618 L536,628 Z" fill="#6b4a10"/>
+  <text x="430" y="620" text-anchor="middle" fill="#3a2708" font-size="16" font-weight="800" letter-spacing="4">EST · 2027</text>
+</svg>

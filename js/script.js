@@ -390,3 +390,103 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
   addEventListener('resize', function () { setTimeout(fix, 120); });
   if (document.readyState !== 'loading') fix();
 })();
+
+/* ---------- Ambient audio: generated live via Web Audio API (copyright-free, no samples) ---------- */
+(function ambientAudio() {
+  var KEY = 'ccev-ambient';
+  var ctx = null, master = null, voices = [], running = false;
+
+  var btn = document.createElement('button');
+  btn.className = 'audio-toggle';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Play ambient sound');
+  btn.setAttribute('aria-pressed', 'false');
+  btn.innerHTML = iconOff();
+  function mount() { if (document.body) document.body.appendChild(btn); }
+  if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
+
+  function iconOff() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>'; }
+  function iconOn() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg>'; }
+
+  function build() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = 0.0001;
+    var filt = ctx.createBiquadFilter();
+    filt.type = 'lowpass';
+    filt.frequency.value = 850;
+    filt.Q.value = 0.5;
+    master.connect(filt);
+    filt.connect(ctx.destination);
+    var freqs = [110.0, 164.81, 220.0, 261.63]; // soft A-minor pad
+    freqs.forEach(function (f, i) {
+      var o = ctx.createOscillator();
+      o.type = (i % 2) ? 'sine' : 'triangle';
+      o.frequency.value = f;
+      o.detune.value = (Math.random() * 10 - 5);
+      var g = ctx.createGain();
+      g.gain.value = 0.22 / (i + 1);
+      o.connect(g); g.connect(master); o.start();
+      voices.push(o);
+      var d = ctx.createOscillator();
+      d.frequency.value = 0.03 + Math.random() * 0.05;
+      var dg = ctx.createGain();
+      dg.gain.value = 4;
+      d.connect(dg); dg.connect(o.detune); d.start();
+      voices.push(d);
+    });
+    var lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.08;
+    var lg = ctx.createGain();
+    lg.gain.value = 0.015;
+    lfo.connect(lg); lg.connect(master.gain); lfo.start();
+    voices.push(lfo);
+    return true;
+  }
+
+  function fadeTo(v, t) {
+    if (!ctx) return;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(v, ctx.currentTime, t);
+  }
+
+  function play() {
+    if (!ctx && !build()) return;
+    if (ctx.state === 'suspended') ctx.resume();
+    fadeTo(0.07, 1.4);
+    running = true;
+    btn.classList.add('on');
+    btn.innerHTML = iconOn();
+    btn.setAttribute('aria-pressed', 'true');
+    btn.setAttribute('aria-label', 'Mute ambient sound');
+    try { localStorage.setItem(KEY, 'on'); } catch (e) {}
+  }
+
+  function stop() {
+    fadeTo(0.0001, 0.5);
+    running = false;
+    btn.classList.remove('on');
+    btn.innerHTML = iconOff();
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Play ambient sound');
+    try { localStorage.setItem(KEY, 'off'); } catch (e) {}
+  }
+
+  btn.addEventListener('click', function () { running ? stop() : play(); });
+
+  // Resume across page loads only after a user gesture (browser autoplay policy)
+  var wantOn = false;
+  try { wantOn = localStorage.getItem(KEY) === 'on'; } catch (e) {}
+  if (wantOn) {
+    var resume = function (e) {
+      if (e && btn.contains(e.target)) return; // let the button handle its own click
+      document.removeEventListener('pointerdown', resume);
+      document.removeEventListener('keydown', resume);
+      if (!running) play();
+    };
+    document.addEventListener('pointerdown', resume);
+    document.addEventListener('keydown', resume);
+  }
+})();

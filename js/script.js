@@ -394,15 +394,15 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
 /* ---------- Ambient audio: generated live via Web Audio API (copyright-free, no samples) ---------- */
 (function ambientAudio() {
   var KEY = 'ccev-ambient';
-  var ctx = null, master = null, wet = null, running = false, timer = null;
-  var scale = [220.00, 261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25]; // A minor pentatonic, airy register
+  var ctx = null, master = null, wet = null, running = false, timer = null, step = 0;
+  var arp = [220.00, 261.63, 329.63, 440.00, 329.63, 261.63]; // A minor arpeggio, up & down
 
   var btn = document.createElement('button');
-  btn.className = 'audio-toggle';
-  btn.type = 'button';
+  btn.type = 'button'; btn.className = 'audio-toggle';
   btn.setAttribute('aria-label', 'Play ambient music');
   btn.setAttribute('aria-pressed', 'false');
   btn.innerHTML = iconOff();
+  btn.addEventListener('click', function () { running ? stop() : play(); });
   function mount() { if (document.body) document.body.appendChild(btn); }
   if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
 
@@ -413,72 +413,57 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
     ctx = new AC();
-    master = ctx.createGain();
-    master.gain.value = 0.85;
-    var filt = ctx.createBiquadFilter();
-    filt.type = 'lowpass';
-    filt.frequency.value = 2600;
-    filt.Q.value = 0.4;
-    master.connect(filt);
-    filt.connect(ctx.destination);
-    var delay = ctx.createDelay();
-    delay.delayTime.value = 0.38;
-    var fb = ctx.createGain();
-    fb.gain.value = 0.33;
-    wet = ctx.createGain();
-    wet.gain.value = 0.5;
+    master = ctx.createGain(); master.gain.value = 0.85;
+    var filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 2000; filt.Q.value = 0.5;
+    master.connect(filt); filt.connect(ctx.destination);
+    var delay = ctx.createDelay(); delay.delayTime.value = 0.33;
+    var fb = ctx.createGain(); fb.gain.value = 0.30;
+    wet = ctx.createGain(); wet.gain.value = 0.5;
     wet.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(master);
     return true;
   }
 
-  function pluck() {
-    if (!ctx) return;
+  function voice(freq, type, dur, peak, sendWet) {
     var now = ctx.currentTime;
-    var f = scale[Math.floor(Math.random() * scale.length)];
-    var o = ctx.createOscillator();
-    o.type = Math.random() < 0.5 ? 'sine' : 'triangle';
-    o.frequency.value = f;
+    var o = ctx.createOscillator(); o.type = type; o.frequency.value = freq; o.detune.value = (Math.random() * 5 - 2.5);
     var g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
-    o.connect(g);
-    g.connect(master);
-    g.connect(wet);
-    o.start(now);
-    o.stop(now + 2.6);
+    g.gain.exponentialRampToValueAtTime(peak, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    o.connect(g); g.connect(master); if (sendWet) g.connect(wet);
+    o.start(now); o.stop(now + dur + 0.1);
   }
 
-  function schedule() {
-    pluck();
-    if (Math.random() < 0.3) setTimeout(pluck, 180 + Math.random() * 160);
-    timer = setTimeout(schedule, 850 + Math.random() * 1100);
+  function tick() {
+    var f = arp[step % arp.length];
+    if (Math.random() < 0.12) f *= 2;
+    voice(f, 'triangle', 0.5, 0.11, true);
+    if (step % arp.length === 0) voice(110.0, 'sine', 0.9, 0.15, false); // soft bass pulse each cycle
+    if (Math.random() < 0.15) voice(f * 2, 'sine', 0.9, 0.05, true);     // faint shimmer
+    step++;
+    return 300 + Math.random() * 70;
   }
+
+  function loop() { if (!running) return; tick(); timer = setTimeout(loop, 300 + Math.random() * 70); }
 
   function play() {
     if (!ctx && !build()) return;
     if (ctx.state === 'suspended') ctx.resume();
     running = true;
-    if (timer) clearTimeout(timer);
-    schedule();
-    btn.classList.add('on');
-    btn.innerHTML = iconOn();
-    btn.setAttribute('aria-pressed', 'true');
-    btn.setAttribute('aria-label', 'Mute ambient music');
+    if (timer) { clearTimeout(timer); timer = null; }
+    loop();
+    btn.classList.add('on'); btn.innerHTML = iconOn();
+    btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', 'Mute ambient music');
     try { localStorage.setItem(KEY, 'on'); } catch (e) {}
   }
 
   function stop() {
     running = false;
     if (timer) { clearTimeout(timer); timer = null; }
-    btn.classList.remove('on');
-    btn.innerHTML = iconOff();
-    btn.setAttribute('aria-pressed', 'false');
-    btn.setAttribute('aria-label', 'Play ambient music');
+    btn.classList.remove('on'); btn.innerHTML = iconOff();
+    btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Play ambient music');
     try { localStorage.setItem(KEY, 'off'); } catch (e) {}
   }
-
-  btn.addEventListener('click', function () { running ? stop() : play(); });
 
   var wantOn = false;
   try { wantOn = localStorage.getItem(KEY) === 'on'; } catch (e) {}

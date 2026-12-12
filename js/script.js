@@ -394,12 +394,13 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
 /* ---------- Ambient audio: generated live via Web Audio API (copyright-free, no samples) ---------- */
 (function ambientAudio() {
   var KEY = 'ccev-ambient';
-  var ctx = null, master = null, voices = [], running = false;
+  var ctx = null, master = null, wet = null, running = false, timer = null;
+  var scale = [220.00, 261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25]; // A minor pentatonic, airy register
 
   var btn = document.createElement('button');
   btn.className = 'audio-toggle';
   btn.type = 'button';
-  btn.setAttribute('aria-label', 'Play ambient sound');
+  btn.setAttribute('aria-label', 'Play ambient music');
   btn.setAttribute('aria-pressed', 'false');
   btn.innerHTML = iconOff();
   function mount() { if (document.body) document.body.appendChild(btn); }
@@ -413,75 +414,77 @@ window.addEventListener('load', function () { if (!location.hash) window.scrollT
     if (!AC) return false;
     ctx = new AC();
     master = ctx.createGain();
-    master.gain.value = 0.0001;
+    master.gain.value = 0.85;
     var filt = ctx.createBiquadFilter();
     filt.type = 'lowpass';
-    filt.frequency.value = 850;
-    filt.Q.value = 0.5;
+    filt.frequency.value = 2600;
+    filt.Q.value = 0.4;
     master.connect(filt);
     filt.connect(ctx.destination);
-    var freqs = [110.0, 164.81, 220.0, 261.63]; // soft A-minor pad
-    freqs.forEach(function (f, i) {
-      var o = ctx.createOscillator();
-      o.type = (i % 2) ? 'sine' : 'triangle';
-      o.frequency.value = f;
-      o.detune.value = (Math.random() * 10 - 5);
-      var g = ctx.createGain();
-      g.gain.value = 0.22 / (i + 1);
-      o.connect(g); g.connect(master); o.start();
-      voices.push(o);
-      var d = ctx.createOscillator();
-      d.frequency.value = 0.03 + Math.random() * 0.05;
-      var dg = ctx.createGain();
-      dg.gain.value = 4;
-      d.connect(dg); dg.connect(o.detune); d.start();
-      voices.push(d);
-    });
-    var lfo = ctx.createOscillator();
-    lfo.frequency.value = 0.08;
-    var lg = ctx.createGain();
-    lg.gain.value = 0.015;
-    lfo.connect(lg); lg.connect(master.gain); lfo.start();
-    voices.push(lfo);
+    var delay = ctx.createDelay();
+    delay.delayTime.value = 0.38;
+    var fb = ctx.createGain();
+    fb.gain.value = 0.33;
+    wet = ctx.createGain();
+    wet.gain.value = 0.5;
+    wet.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(master);
     return true;
   }
 
-  function fadeTo(v, t) {
+  function pluck() {
     if (!ctx) return;
-    master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(v, ctx.currentTime, t);
+    var now = ctx.currentTime;
+    var f = scale[Math.floor(Math.random() * scale.length)];
+    var o = ctx.createOscillator();
+    o.type = Math.random() < 0.5 ? 'sine' : 'triangle';
+    o.frequency.value = f;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+    o.connect(g);
+    g.connect(master);
+    g.connect(wet);
+    o.start(now);
+    o.stop(now + 2.6);
+  }
+
+  function schedule() {
+    pluck();
+    if (Math.random() < 0.3) setTimeout(pluck, 180 + Math.random() * 160);
+    timer = setTimeout(schedule, 850 + Math.random() * 1100);
   }
 
   function play() {
     if (!ctx && !build()) return;
     if (ctx.state === 'suspended') ctx.resume();
-    fadeTo(0.07, 1.4);
     running = true;
+    if (timer) clearTimeout(timer);
+    schedule();
     btn.classList.add('on');
     btn.innerHTML = iconOn();
     btn.setAttribute('aria-pressed', 'true');
-    btn.setAttribute('aria-label', 'Mute ambient sound');
+    btn.setAttribute('aria-label', 'Mute ambient music');
     try { localStorage.setItem(KEY, 'on'); } catch (e) {}
   }
 
   function stop() {
-    fadeTo(0.0001, 0.5);
     running = false;
+    if (timer) { clearTimeout(timer); timer = null; }
     btn.classList.remove('on');
     btn.innerHTML = iconOff();
     btn.setAttribute('aria-pressed', 'false');
-    btn.setAttribute('aria-label', 'Play ambient sound');
+    btn.setAttribute('aria-label', 'Play ambient music');
     try { localStorage.setItem(KEY, 'off'); } catch (e) {}
   }
 
   btn.addEventListener('click', function () { running ? stop() : play(); });
 
-  // Resume across page loads only after a user gesture (browser autoplay policy)
   var wantOn = false;
   try { wantOn = localStorage.getItem(KEY) === 'on'; } catch (e) {}
   if (wantOn) {
     var resume = function (e) {
-      if (e && btn.contains(e.target)) return; // let the button handle its own click
+      if (e && btn.contains(e.target)) return;
       document.removeEventListener('pointerdown', resume);
       document.removeEventListener('keydown', resume);
       if (!running) play();
